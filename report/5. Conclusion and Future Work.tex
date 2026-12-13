@@ -1,0 +1,19 @@
+\section{Conclusion and Future Work}
+
+\subsection{Conclusion}
+
+The analysis and design of the \textbf{Handmade Shop Online Store \& Management System} have been completed, providing a structured blueprint to modernize the daily operations of a small, home-based handmade goods shop. By replacing fragmented manual workflows across social media chats and physical notebooks with a centralized web platform, the system directly addresses the shop's core operational challenges, including stock over-commitment, inconsistent order tracking, and repetitive customer inquiries.
+
+Built upon the \textbf{Model--View--Controller (MVC)} architectural pattern and guided by an \textbf{Agile} development methodology, the system cleanly separates presentation, business logic, and data storage. Through comprehensive UML modeling---including Use Case specifications, Activity Diagrams, Sequence Diagrams, Class Specifications, and a normalized relational database schema---the design ensures functional consistency across all roles (\textit{Customer}, \textit{Shop Owner}, and \textit{System Administrator}). Key capabilities such as predefined product customization, atomic stock reservation, end-to-end order lifecycle tracking, moderated product reviews, sales reporting, and automated email notifications are tightly integrated while maintaining simplicity for a non-technical single operator. Furthermore, the use of modular integration layers for payment and shipping, combined with adherence to Vietnam's Decree No.~13/2023/ND-CP on personal data protection, establishes a secure and extensible foundation for implementation.
+
+\subsection{Future Work}
+
+While the current design fulfills all essential requirements for the initial prototype, several enhancements are planned for future iterations as the shop's order volume and operational needs grow:
+
+\begin{itemize}
+    \item \textbf{Account Verification and Deactivation (Adding an Account \texttt{status} Field):} In the current prototype, newly registered customer accounts are immediately usable upon registration to keep onboarding lightweight. In future releases, an account \texttt{status} field (e.g., \texttt{active}/\texttt{inactive}) can be added to the \texttt{M\_User} class, the \texttt{users} table, and \texttt{C\_AccountController.login()} to support two workflows: (1)~email verification upon registration, where new accounts remain \texttt{inactive} until confirmed via an email link or code, and (2)~administrative account deactivation (soft-disable) to suspend abusive or dormant accounts without breaking historical order records.
+    \item \textbf{Automated Payment Gateway Integration:} Leveraging the existing \texttt{PaymentProvider} abstraction layer, the system can be extended beyond manual bank transfer verification to integrate licensed Vietnamese payment gateways (e.g., VNPay, MoMo, or automated VietQR webhooks) for real-time payment confirmation without modifying core order logic.
+    \item \textbf{Shipping Carrier API Integration:} Through the \texttt{ShippingProvider} interface, the shop can connect directly to local delivery services (e.g., GHN, GHTK) to automate shipping fee calculation, generate waybills, and automatically synchronize delivery status updates.
+    \item \textbf{Advanced Reporting and Promotional Tools:} Future versions can expand the reporting module with visual revenue charts, customer retention metrics, discount/voucher codes, and automated low-stock email alerts for the shop owner.
+    \item \textbf{Made-to-Order Custom Request Workflow:} Beyond predefined customization options, the platform can be extended to support fully bespoke, made-to-order requests, including custom quote approval and deposit tracking between the customer and the artisan.
+\end{itemize}
