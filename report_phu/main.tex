@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+
+% =====================================================
+% Packages
+% =====================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{pdflscape}
+\usepackage{hyperref}
+
+\newcommand{\brk}{\allowbreak{}}
+
+\newcommand{\UseCaseDiagram}[4]{%
+    \par\noindent\begin{minipage}{\textwidth}
+        \raggedright\hyperlink{#1}{\textbf{#1: #2}}\par\vspace{0.3em}
+        \centering
+        \hyperlink{#1}{%
+            \includegraphics[width=#3\textwidth,height=0.78\textheight,keepaspectratio]{report_images/#4}%
+        }
+    \end{minipage}\par\vspace{0.8em}
+}
+
+\setcounter{secnumdepth}{4}   % đánh số tới \paragraph (1.1.1.1)
+\setcounter{tocdepth}{4}      % hiện trong mục lục tới cấp 4
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\geometry{
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+\begin{document}
+\begin{titlepage}
+\centering
+
+{\scshape Hanoi University of Science and Technology \par}
+\vspace{0.3cm}
+{\scshape School of Information and Communications Technology \par}
+
+\vspace{1.5cm}
+
+\includegraphics[width=3cm]{report_images/logo.png}
+
+\vspace{1.1cm}
+
+{\Large\bfseries
+Handmade Shop \\
+Online Store \& Management System
+\par}
+
+\vspace{1.5cm}
+
+\begin{center}
+\begin{tabular}{@{}p{3cm}p{9cm}@{}}
+\textbf{Subject:} & System Analysis and Design -- IT3120E \\[0.35cm]
+\textbf{Class ID:} & 175881 \\[0.35cm]
+\textbf{Semester:} & 2026.1 \\[0.35cm]
+\textbf{Supervisor:} & Dr. Nguyễn Đức Anh \\[0.35cm]
+\textbf{Group:} & 9 \\[0.35cm]
+\textbf{Authors:} &
+\begin{tabular}[t]{@{}p{5.2cm}p{3cm}@{}}
+Đặng Minh Hoàng & 202416798 \\
+Nguyễn Thành Nam & 202416813 \\
+Bùi Gia Nghĩa & 202416815 \\
+Nguyễn Lê Hoàng & 20235499 \\
+Nguyễn Hải Dương & 20235492 \\
+Vũ Hưng Tùng & 202416834 \\
+Trịnh Nhật Hưng & 202400107 \\
+Nguyễn Gia Vinh & 202416766 \\
+\end{tabular}
+\end{tabular}
+\end{center}
+
+\vfill
+
+{\itshape Hanoi, \today \par}
+
+\end{titlepage}
+
+\thispagestyle{plain}
+
+% ===== Table of Contents =====
+\tableofcontents
+\newpage
+% ============================
+
+\input{1. Introduction}
+\input{2. Planning}
+\include{3. Analysis}
+\input{4. Design}
+\input{5. Conclusion and Future Work}
+
+\end{document}

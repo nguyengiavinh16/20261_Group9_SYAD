@@ -9,84 +9,88 @@ The system is designed following the Model--View--Controller (MVC) architectural
     \item \textbf{View:} Serves as the presentation layer that renders information to users and captures their inputs. Comprising user interface elements such as web pages, forms, and visual layouts, it focuses on providing an intuitive and interactive experience.
     \item \textbf{Controller:} Acts as an intermediary connecting the Model and the View. It handles user actions (e.g., button clicks and form submissions), communicates with the Model to retrieve or update data, and updates the View accordingly. This ensures dynamic responsiveness while preserving a clear separation of concerns.
 \end{itemize}
+
+This high-level MVC package structure is decomposed into the detailed Model, View, and Control package diagrams in Section~4.1.2.
 \subsubsection{Detailed Package Diagram}
-\paragraph{Model Package}\mbox{}\\
+\paragraph{Model Package}\par
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/Model_Overview.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Overview.png}
   \caption{Model Package}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/Model_Accounts.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Accounts.png}
   \caption{Model Package -- Accounts}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/Model_Catalog.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Catalog.png}
   \caption{Model Package -- Catalog}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{report_images/Model_Cart.png}
+  \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{report_images/Model_Cart.png}
   \caption{Model Package -- Cart}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/Model_Orders.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Orders.png}
   \caption{Model Package -- Orders}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/Model_Settings.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Settings.png}
   \caption{Model Package -- Settings}
 \end{figure}
-\paragraph{View Package}\mbox{}\\
+\paragraph{View Package}\par
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/View_Overview.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Overview.png}
   \caption{View Package}
 \end{figure}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/View_Base_and_Auth.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Base_and_Auth.png}
   \caption{View Package -- Base and Authentication}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/View_Customer_Orders_Reviews.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Customer_Orders_Reviews.png}
   \caption{View Package -- Customer Orders and Reviews}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/View_Management_Catalog_Stock.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Management_Catalog_Stock.png}
   \caption{View Package -- Management Catalog and Stock}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/View_Management_Orders_Reviews_Settings.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Management_Orders_Reviews_Settings.png}
   \caption{View Package -- Management Orders, Reviews, and Settings}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/View_Storefront_Catalog_Cart.png}
+  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Storefront_Catalog_Cart.png}
   \caption{View Package -- Storefront Catalog and Cart}
 \end{figure}
-\paragraph{Control Package}\mbox{}\\
+\paragraph{Control Package}\par
+\begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/Control_Overview.png}
+  \includegraphics[width=0.95\linewidth,height=0.80\textheight,keepaspectratio]{report_images/Control_Overview.png}
   \caption{Control Package}
 \end{figure}
+\end{landscape}
 
 \subsection{Class Specification Design}
 \subsubsection{Model Package}
@@ -3293,7 +3297,7 @@ The system is designed following the Model--View--Controller (MVC) architectural
     & product: M\_\allowbreak{}Product,\newline history: list of M\_\allowbreak{}Stock\allowbreak{}Record
     & None
     & public
-    & Draws the current stock (read-only), the new quantity and reason fields, and the history (date, change, new quantity). \\
+    & Draws the current stock, reserved quantity, and available stock (read-only), the new quantity and optional reason fields, and the history (date, change, new quantity). \\
 
     on\allowbreak{}Save\allowbreak{}Adjustment(\allowbreak{})
     & None
@@ -3808,15 +3812,15 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{current\_session} & object & private & Stores the authenticated user session and role context. \\
-\texttt{token\_expiry\_minutes} & int & private & Configured validity duration for password reset tokens. \\
+\texttt{current\_\allowbreak{}session} & object & private & Stores the authenticated user session and role context. \\
+\texttt{token\_\allowbreak{}expiry\_\allowbreak{}minutes} & int & private & Configured validity duration for password reset tokens. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_AccountController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Account\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -3825,25 +3829,25 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
 \texttt{register()} & \texttt{full\_\allowbreak{}name: string,\newline email: string,\newline password: string} & Success / Errors & public & Validates input and email uniqueness, hashes password, and creates a customer account (C9). \\
 \texttt{login()} & \texttt{email: string,\newline password: string,\newline portal\_\allowbreak{}type: string} & Session / Error & public & Verifies credentials and portal authorization (storefront vs.\ admin) (C10). \\
 \texttt{logout()} & None & None & public & Terminates the current user session and clears session tokens. \\
-\texttt{requestPasswordReset()} & \texttt{email: string} & Confirmation & public & Verifies email, creates a time-limited token via \texttt{M\_PasswordResetToken}, and triggers N1 (C11). \\
-\texttt{validateResetToken()} & \texttt{token: string} & boolean & public & Checks whether a reset token exists, is unused, and has not expired (C11). \\
-\texttt{resetPassword()} & \texttt{token: string,\newline new\_\allowbreak{}password: string,\newline confirm\_\allowbreak{}password: string} & Success / Errors & public & Validates password match, updates hashed password, and invalidates the token (C11). \\
-\texttt{getOwnerProfile()} & None & \texttt{M\_User} & public & Loads the shop owner's profile for \texttt{V\_OwnerAccountPage} (A3). \\
-\texttt{updateOwnerProfile()} & \texttt{full\_\allowbreak{}name: string,\newline email: string,\newline phone: string} & Success / Errors & public & Validates and saves changes to the shop owner's profile (A3). \\
-\texttt{changeOwnerPassword()} & \texttt{current\_\allowbreak{}password: string,\newline new\_\allowbreak{}password: string,\newline confirm\_\allowbreak{}new\_\allowbreak{}password: string} & Success / Errors & public & Verifies \texttt{current\_password}, checks password rules and match, and updates the owner's hashed password (A3). \\
+\texttt{request\allowbreak{}Password\allowbreak{}Reset()} & \texttt{email: string} & Confirmation & public & Verifies email, creates a time-limited token via \texttt{M\_\allowbreak{}Password\allowbreak{}Reset\allowbreak{}Token}, and triggers N1 (C11). \\
+\texttt{validate\allowbreak{}Reset\allowbreak{}Token()} & \texttt{token: string} & boolean & public & Checks whether a reset token exists, is unused, and has not expired (C11). \\
+\texttt{reset\allowbreak{}Password()} & \texttt{token: string,\newline new\_\allowbreak{}password: string,\newline confirm\_\allowbreak{}password: string} & Success / Errors & public & Validates password match, updates hashed password, and invalidates the token (C11). \\
+\texttt{get\allowbreak{}Owner\allowbreak{}Profile()} & None & \texttt{M\_\allowbreak{}User} & public & Loads the shop owner's profile for \texttt{V\_\allowbreak{}Owner\allowbreak{}Account\allowbreak{}Page} (A3). \\
+\texttt{update\allowbreak{}Owner\allowbreak{}Profile()} & \texttt{full\_\allowbreak{}name: string,\newline email: string,\newline phone: string} & Success / Errors & public & Validates and saves changes to the shop owner's profile (A3). \\
+\texttt{change\allowbreak{}Owner\allowbreak{}Password()} & \texttt{current\_\allowbreak{}password: string,\newline new\_\allowbreak{}password: string,\newline confirm\_\allowbreak{}new\_\allowbreak{}password: string} & Success / Errors & public & Verifies \texttt{current\_\allowbreak{}password}, checks password rules and match, and updates the owner's hashed password (A3). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_AccountController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Account\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -3860,14 +3864,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{default\_page\_size} & int & private & Default number of products displayed per catalog page. \\
+\texttt{default\_\allowbreak{}page\_\allowbreak{}size} & int & private & Default number of products displayed per catalog page. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_CatalogController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Catalog\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -3876,19 +3880,19 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{browseCatalog()} & \texttt{category\_\allowbreak{}id: int,\newline in\_\allowbreak{}stock\_\allowbreak{}only: boolean,\newline page: int} & dict & public & Retrieves paginated published products with optional category and availability filters, plus category list and page counts (C1). \\
-\texttt{searchProducts()} & \texttt{keyword: string,\newline category\_\allowbreak{}id: int,\newline in\_\allowbreak{}stock\_\allowbreak{}only: boolean,\newline page: int} & dict & public & Searches published product names, descriptions, and categories by keyword and active filters with pagination (C2). \\
-\texttt{getProductDetails()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Fetches product details, available stock, customization options, average rating, and published reviews (C3). \\
+\texttt{browse\allowbreak{}Catalog()} & \texttt{category\_\allowbreak{}id: int,\newline in\_\allowbreak{}stock\_\allowbreak{}only: boolean,\newline page: int} & dict & public & Retrieves paginated published products with optional category and availability filters, plus category list and page counts (C1). \\
+\texttt{search\allowbreak{}Products()} & \texttt{keyword: string,\newline category\_\allowbreak{}id: int,\newline in\_\allowbreak{}stock\_\allowbreak{}only: boolean,\newline page: int} & dict & public & Searches published product names, descriptions, and categories by keyword and active filters with pagination (C2). \\
+\texttt{get\allowbreak{}Product\allowbreak{}Details()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Fetches product details, available stock, customization options, average rating, and published reviews (C3). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_CatalogController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Catalog\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -3905,14 +3909,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{allowed\_image\_types} & list of string & private & Permitted image file extensions for product uploads. \\
+\texttt{allowed\_\allowbreak{}image\_\allowbreak{}types} & list of string & private & Permitted image file extensions for product uploads. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_ProductController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Product\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -3921,40 +3925,40 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{listAllProducts()} & None & list of \texttt{M\_Product} & public & Returns all products (published and hidden) for \texttt{V\_ProductListPage} (O1). \\
-\texttt{getProductForEdit()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Loads a product (or empty template) and categories for \texttt{V\_ProductFormPage} (O1). \\
-\texttt{uploadProductImage()} & \texttt{file: file} & string / Error & public & Validates image format against \texttt{allowed\_image\_types}, stores the file, and returns its stored path (O1). \\
-\texttt{createProduct()} & \texttt{name: string,\newline description: string,\newline images: list of string,\newline price: int,\newline category\_\allowbreak{}id: int,\newline lead\_\allowbreak{}time\_\allowbreak{}days: int,\newline initial\_\allowbreak{}stock: int,\newline is\_\allowbreak{}published: boolean} & Success / Errors & public & Validates explicit fields, calls \texttt{M\_Product.updateDetails()}, saves the product, and logs \texttt{initial\_stock} in \texttt{M\_StockRecord} (O1). \\
-\texttt{editProduct()} & \texttt{product\_\allowbreak{}id: int,\newline name: string,\newline description: string,\newline images: list of string,\newline price: int,\newline category\_\allowbreak{}id: int,\newline lead\_\allowbreak{}time\_\allowbreak{}days: int} & Success / Errors & public & Validates explicit metadata fields via \texttt{M\_Product.updateDetails()} and saves without modifying stock (O1). \\
+\texttt{list\allowbreak{}All\allowbreak{}Products()} & None & list of \texttt{M\_\allowbreak{}Product} & public & Returns all products (published and hidden) for \texttt{V\_\allowbreak{}Product\allowbreak{}List\allowbreak{}Page} (O1). \\
+\texttt{get\allowbreak{}Product\allowbreak{}For\allowbreak{}Edit()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Loads a product (or empty template) and categories for \texttt{V\_\allowbreak{}Product\allowbreak{}Form\allowbreak{}Page} (O1). \\
+\texttt{upload\allowbreak{}Product\allowbreak{}Image()} & \texttt{file: file} & string / Error & public & Validates image format against \texttt{allowed\_\allowbreak{}image\_\allowbreak{}types}, stores the file, and returns its stored path (O1). \\
+\texttt{create\allowbreak{}Product()} & \texttt{name: string,\newline description: string,\newline images: list of string,\newline price: int,\newline category\_\allowbreak{}id: int,\newline lead\_\allowbreak{}time\_\allowbreak{}days: int,\newline initial\_\allowbreak{}stock: int,\newline is\_\allowbreak{}published: boolean} & Success / Errors & public & Validates explicit fields, calls \texttt{M\_\allowbreak{}Product.\allowbreak{}update\allowbreak{}Details()}, saves the product, and logs \texttt{initial\_\allowbreak{}stock} in \texttt{M\_\allowbreak{}StockRecord} (O1). \\
+\texttt{editProduct()} & \texttt{product\_\allowbreak{}id: int,\newline name: string,\newline description: string,\newline images: list of string,\newline price: int,\newline category\_\allowbreak{}id: int,\newline lead\_\allowbreak{}time\_\allowbreak{}days: int} & Success / Errors & public & Validates explicit metadata fields via \texttt{M\_\allowbreak{}Product.\allowbreak{}update\allowbreak{}Details()} and saves without modifying stock (O1). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_ProductController} class (Part 1 of 2)}
+\caption{Methods of the \texttt{C\_\allowbreak{}Product\allowbreak{}Controller} class (Part 1 of 2)}
 \end{table}
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{toggleProductVisibility()} & \texttt{product\_\allowbreak{}id: int,\newline is\_\allowbreak{}published: boolean} & Success / Failure & public & Hides or unhides (publishes) a product in the storefront catalog (O1). \\
-\texttt{deleteProduct()} & \texttt{product\_\allowbreak{}id: int} & Success / Failure & public & Checks existing orders; hides the product if referenced, otherwise permanently deletes it (O1). \\
-\texttt{getCustomizationOptions()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Loads the product and its \texttt{M\_CustomizationOption} list for \texttt{V\_CustomizationOptionsPage} (O2). \\
-\texttt{saveCustomizationOption()} & \texttt{product\_\allowbreak{}id: int,\newline option\_\allowbreak{}id: int,\newline name: string,\newline type: string,\newline allowed\_\allowbreak{}values: list of string,\newline max\_\allowbreak{}length: int,\newline surcharge: int,\newline is\_\allowbreak{}required: boolean} & Success / Errors & public & Validates and creates or updates one customization option via \texttt{M\_CustomizationOption.updateDetails()} (\texttt{option\_id} is empty when creating) (O2). \\
-\texttt{deleteCustomizationOption()} & \texttt{option\_\allowbreak{}id: int} & Success / Failure & public & Deletes a customization option while preserving snapshots on existing orders (O2). \\
+\texttt{toggle\allowbreak{}Product\allowbreak{}Visibility()} & \texttt{product\_\allowbreak{}id: int,\newline is\_\allowbreak{}published: boolean} & Success / Failure & public & Hides or unhides (publishes) a product in the storefront catalog (O1). \\
+\texttt{delete\allowbreak{}Product()} & \texttt{product\_\allowbreak{}id: int} & Success / Failure & public & Checks existing orders; hides the product if referenced, otherwise permanently deletes it (O1). \\
+\texttt{get\allowbreak{}Customization\allowbreak{}Options()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Loads the product and its \texttt{M\_\allowbreak{}Customization\allowbreak{}Option} list for \texttt{V\_\allowbreak{}Customization\allowbreak{}Options\allowbreak{}Page} (O2). \\
+\texttt{save\allowbreak{}Customization\allowbreak{}Option()} & \texttt{product\_\allowbreak{}id: int,\newline option\_\allowbreak{}id: int,\newline name: string,\newline type: string,\newline allowed\_\allowbreak{}values: list of string,\newline max\_\allowbreak{}length: int,\newline surcharge: int,\newline is\_\allowbreak{}required: boolean} & Success / Errors & public & Validates and creates or updates one customization option via \texttt{M\_\allowbreak{}Customization\allowbreak{}Option.\allowbreak{}update\allowbreak{}Details()} (\texttt{option\_\allowbreak{}id} is empty when creating) (O2). \\
+\texttt{delete\allowbreak{}Customization\allowbreak{}Option()} & \texttt{option\_\allowbreak{}id: int} & Success / Failure & public & Deletes a customization option while preserving snapshots on existing orders (O2). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_ProductController} class (Part 2 of 2)}
+\caption{Methods of the \texttt{C\_\allowbreak{}Product\allowbreak{}Controller} class (Part 2 of 2)}
 \end{table}
 
 % ============================================================
@@ -3971,14 +3975,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{shop\_settings} & \texttt{M\_ShopSettings} & private & Reference to shop settings for reading the low-stock threshold. \\
+\texttt{shop\_\allowbreak{}settings} & \texttt{M\_\allowbreak{}ShopSettings} & private & Reference to shop settings for reading the low-stock threshold. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_StockController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Stock\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -3987,20 +3991,20 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{getStockList()} & None & dict & public & Returns all products, \texttt{low\_stock\_threshold}, and latest \texttt{M\_StockRecord} timestamps for \texttt{V\_StockPage} (O3). \\
-\texttt{getStockDetails()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Returns current stock, reserved quantity, available stock, and \texttt{M\_StockRecord} history (O3). \\
-\texttt{adjustStock()} & \texttt{product\_\allowbreak{}id: int,\newline new\_\allowbreak{}stock: int,\newline reason: string} & Success / Errors & public & Validates \texttt{new\_stock} $\ge$ \texttt{reserved\_quantity}, updates stock, logs history, and refreshes stock status flags (O3). \\
-\texttt{getLowStockProducts()} & None & list of \texttt{M\_Product} & public & Returns products whose available stock is below the configured threshold (O3, O11). \\
+\texttt{getStockList()} & None & dict & public & Returns all products, \texttt{low\_\allowbreak{}stock\_\allowbreak{}threshold}, and latest \texttt{M\_\allowbreak{}StockRecord} timestamps for \texttt{V\_\allowbreak{}StockPage} (O3). \\
+\texttt{get\allowbreak{}Stock\allowbreak{}Details()} & \texttt{product\_\allowbreak{}id: int} & dict & public & Returns current stock, reserved quantity, available stock, and \texttt{M\_\allowbreak{}StockRecord} history (O3). \\
+\texttt{adjustStock()} & \texttt{product\_\allowbreak{}id: int,\newline new\_\allowbreak{}stock: int,\newline reason: string} & Success / Errors & public & Validates \texttt{new\_\allowbreak{}stock} $\ge$ \texttt{reserved\_\allowbreak{}quantity}, updates stock, logs history, and refreshes stock status flags (O3). \\
+\texttt{get\allowbreak{}Low\allowbreak{}Stock\allowbreak{}Products()} & None & list of \texttt{M\_\allowbreak{}Product} & public & Returns products whose available stock is below the configured threshold (O3, O11). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_StockController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Stock\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4017,14 +4021,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{session\_id} & string & private & Browser session identifier used to resolve guest carts. \\
+\texttt{session\_\allowbreak{}id} & string & private & Browser session identifier used to resolve guest carts. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_CartController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Cart\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4033,21 +4037,21 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{getCart()} & \texttt{customer\_\allowbreak{}id: int,\newline session\_\allowbreak{}id: string} & \texttt{M\_Cart} & public & Retrieves the active cart for a logged-in customer or guest session (C5). \\
-\texttt{validateCustomization()} & \texttt{product\_\allowbreak{}id: int,\newline selected\_\allowbreak{}options: dict} & dict / Errors & public & Validates chosen options against allowed values, max length, and required rules; calculates surcharges (C4). \\
-\texttt{addItem()} & \texttt{cart\_\allowbreak{}id: int,\newline product\_\allowbreak{}id: int,\newline quantity: int,\newline options: list of M\_\allowbreak{}Selected\allowbreak{}Option} & \texttt{M\_Cart} / Notice & public & Checks available stock, caps quantity if insufficient, adds item with options, and recalculates subtotal (C5). \\
-\texttt{updateItemQuantity()} & \texttt{cart\_\allowbreak{}id: int,\newline cart\_\allowbreak{}item\_\allowbreak{}id: int,\newline quantity: int} & \texttt{M\_Cart} / Notice & public & Re-checks available stock, updates item quantity (capped if needed), and recalculates subtotal (C5). \\
-\texttt{removeItem()} & \texttt{cart\_\allowbreak{}id: int,\newline cart\_\allowbreak{}item\_\allowbreak{}id: int} & \texttt{M\_Cart} & public & Removes an item from the cart and recalculates the cart total (C5). \\
+\texttt{getCart()} & \texttt{customer\_\allowbreak{}id: int,\newline session\_\allowbreak{}id: string} & \texttt{M\_\allowbreak{}Cart} & public & Retrieves the active cart for a logged-in customer or guest session (C5). \\
+\texttt{validate\allowbreak{}Customization()} & \texttt{product\_\allowbreak{}id: int,\newline selected\_\allowbreak{}options: dict} & dict / Errors & public & Validates chosen options against allowed values, max length, and required rules; calculates surcharges (C4). \\
+\texttt{addItem()} & \texttt{cart\_\allowbreak{}id: int,\newline product\_\allowbreak{}id: int,\newline quantity: int,\newline options: list of M\_\allowbreak{}Selected\allowbreak{}Option} & \texttt{M\_\allowbreak{}Cart} / Notice & public & Checks available stock, caps quantity if insufficient, adds item with options, and recalculates subtotal (C5). \\
+\texttt{update\allowbreak{}Item\allowbreak{}Quantity()} & \texttt{cart\_\allowbreak{}id: int,\newline cart\_\allowbreak{}item\_\allowbreak{}id: int,\newline quantity: int} & \texttt{M\_\allowbreak{}Cart} / Notice & public & Re-checks available stock, updates item quantity (capped if needed), and recalculates subtotal (C5). \\
+\texttt{removeItem()} & \texttt{cart\_\allowbreak{}id: int,\newline cart\_\allowbreak{}item\_\allowbreak{}id: int} & \texttt{M\_\allowbreak{}Cart} & public & Removes an item from the cart and recalculates the cart total (C5). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_CartController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Cart\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4064,15 +4068,15 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{payment\_controller} & \texttt{C\_PaymentController} & private & Collaborator invoked during checkout and order completion. \\
-\texttt{notification\_controller} & \texttt{C\_NotificationController} & private & Collaborator invoked to send order status emails (N1). \\
+\texttt{payment\_\allowbreak{}controller} & \texttt{C\_\allowbreak{}Payment\allowbreak{}Controller} & private & Collaborator invoked during checkout and order completion. \\
+\texttt{notification\_\allowbreak{}controller} & \texttt{C\_\allowbreak{}Notification\allowbreak{}Controller} & private & Collaborator invoked to send order status emails (N1). \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_OrderController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Order\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4081,40 +4085,40 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{placeOrder()} & \texttt{cart\_\allowbreak{}id: int,\newline recipient\_\allowbreak{}name: string,\newline phone: string,\newline email: string,\newline shipping\_\allowbreak{}address: string,\newline payment\_\allowbreak{}method: string} & \texttt{M\_Order} / Errors & public & Validates explicit shipping fields and stock, creates order via \texttt{M\_Order.createFromCart()}, reserves stock, clears cart, starts C7, and sends N1 (C6). \\
+\texttt{placeOrder()} & \texttt{cart\_\allowbreak{}id: int,\newline recipient\_\allowbreak{}name: string,\newline phone: string,\newline email: string,\newline shipping\_\allowbreak{}address: string,\newline payment\_\allowbreak{}method: string} & \texttt{M\_\allowbreak{}Order} / Errors & public & Validates explicit shipping fields and stock, creates order via \texttt{M\_\allowbreak{}Order.\allowbreak{}create\allowbreak{}From\allowbreak{}Cart()}, reserves stock, clears cart, starts C7, and sends N1 (C6). \\
 \texttt{trackOrder()} & \texttt{order\_\allowbreak{}code: string,\newline email: string} & dict / Error & public & Looks up an order by code and email and returns order, items, payment, shipment, and lead time (C8). \\
-\texttt{getOrderHistory()} & \texttt{customer\_\allowbreak{}id: int} & list of \texttt{M\_Order} & public & Retrieves all past and current orders for a registered customer (C12). \\
-\texttt{getCustomerOrderDetails()} & \texttt{customer\_\allowbreak{}id: int,\newline order\_\allowbreak{}id: int} & dict / Error & public & Verifies ownership and returns order, items, payment, shipment, and \texttt{review\_actions} for \texttt{V\_MyOrdersPage} (C12). \\
-\texttt{filterOrders()} & \texttt{status: string,\newline payment\_\allowbreak{}status: string,\newline date\_\allowbreak{}from: date,\newline date\_\allowbreak{}to: date} & list of \texttt{M\_Order} & public & Lists and filters incoming orders via \texttt{M\_Order.filter()} for \texttt{V\_OrderListPage} (O4). \\
+\texttt{get\allowbreak{}Order\allowbreak{}History()} & \texttt{customer\_\allowbreak{}id: int} & list of \texttt{M\_\allowbreak{}Order} & public & Retrieves all past and current orders for a registered customer (C12). \\
+\texttt{get\allowbreak{}Customer\allowbreak{}Order\allowbreak{}Details()} & \texttt{customer\_\allowbreak{}id: int,\newline order\_\allowbreak{}id: int} & dict / Error & public & Verifies ownership and returns order, items, payment, shipment, and \texttt{review\_\allowbreak{}actions} for \texttt{V\_\allowbreak{}MyOrdersPage} (C12). \\
+\texttt{filterOrders()} & \texttt{status: string,\newline payment\_\allowbreak{}status: string,\newline date\_\allowbreak{}from: date,\newline date\_\allowbreak{}to: date} & list of \texttt{M\_\allowbreak{}Order} & public & Lists and filters incoming orders via \texttt{M\_\allowbreak{}Order.\allowbreak{}filter()} for \texttt{V\_\allowbreak{}Order\allowbreak{}List\allowbreak{}Page} (O4). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_OrderController} class (Part 1 of 2)}
+\caption{Methods of the \texttt{C\_\allowbreak{}Order\allowbreak{}Controller} class (Part 1 of 2)}
 \end{table}
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{getOrderDetails()} & \texttt{order\_\allowbreak{}id: int} & dict / Error & public & Returns order, items, payment, shipment, and \texttt{allowed\_actions} for \texttt{V\_OrderDetailPage} (O4--O9). \\
+\texttt{get\allowbreak{}Order\allowbreak{}Details()} & \texttt{order\_\allowbreak{}id: int} & dict / Error & public & Returns order, items, payment, shipment, and \texttt{allowed\_\allowbreak{}actions} for \texttt{V\_\allowbreak{}Order\allowbreak{}Detail\allowbreak{}Page} (O4--O9). \\
 \texttt{confirmOrder()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Transitions a \texttt{Pending Confirmation} order to \texttt{Confirmed} and sends N1 (O5). \\
 \texttt{rejectOrder()} & \texttt{order\_\allowbreak{}id: int,\newline reason: string} & Success / Failure & public & Marks order \texttt{Rejected}, sets payment \texttt{Cancelled}, releases reserved stock, and sends N1 (O5). \\
-\texttt{startPreparation()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Validates \texttt{Confirmed} and payment eligibility, sets \texttt{In Preparation}, and sends lead-time notification (O7). \\
-\texttt{completeOrder()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Marks a \texttt{Shipped} order \texttt{Completed}, marks COD payment \texttt{Paid} if needed, enables reviews, and sends N1 (O9). \\
+\texttt{start\allowbreak{}Preparation()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Validates \texttt{Confirmed} and payment eligibility, sets \texttt{In Preparation}, and sends lead-time notification (O7). \\
+\texttt{complete\allowbreak{}Order()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Marks a \texttt{Shipped} order \texttt{Completed}, marks COD payment \texttt{Paid} if needed, enables reviews, and sends N1 (O9). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_OrderController} class (Part 2 of 2)}
+\caption{Methods of the \texttt{C\_\allowbreak{}Order\allowbreak{}Controller} class (Part 2 of 2)}
 \end{table}
 
 % ============================================================
@@ -4122,7 +4126,7 @@ The Control package contains the controller classes that mediate between the Vie
 % ============================================================
 \paragraph{Class C\_PaymentController}
 \begin{itemize}
-    \item \textbf{Description:} Coordinates payment initiation (C7) and manual payment confirmation or overdue cancellation (O6) through the \texttt{PaymentProvider} integration layer.
+    \item \textbf{Description:} Coordinates payment initiation (C7) and manual payment confirmation or overdue cancellation (O6) through the \texttt{Payment\allowbreak{}Provider} integration layer.
     \item \textbf{Attributes:}
 \end{itemize}
 
@@ -4131,14 +4135,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{payment\_provider} & \texttt{PaymentProvider} & private & Active implementation (manual handler or future payment gateway). \\
+\texttt{payment\_\allowbreak{}provider} & \texttt{Payment\allowbreak{}Provider} & private & Active implementation (manual handler or future payment gateway). \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_PaymentController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Payment\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4147,19 +4151,19 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{initiatePayment()} & \texttt{order\_\allowbreak{}id: int,\newline method: string} & dict & public & Requests bank transfer details, COD confirmation, or gateway redirect via \texttt{PaymentProvider} (C7). \\
+\texttt{initiate\allowbreak{}Payment()} & \texttt{order\_\allowbreak{}id: int,\newline method: string} & dict & public & Requests bank transfer details, COD confirmation, or gateway redirect via \texttt{Payment\allowbreak{}Provider} (C7). \\
 \texttt{markAsPaid()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Validates active order status and records payment as \texttt{Paid} with timestamp (O6). \\
-\texttt{cancelUnpaidOrder()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Cancels an overdue unshipped bank-transfer order, sets payment \texttt{Cancelled}, releases stock, and sends N1 (O6). \\
+\texttt{cancel\allowbreak{}Unpaid\allowbreak{}Order()} & \texttt{order\_\allowbreak{}id: int} & Success / Failure & public & Cancels an overdue unshipped bank-transfer order, sets payment \texttt{Cancelled}, releases stock, and sends N1 (O6). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_PaymentController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Payment\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4167,7 +4171,7 @@ The Control package contains the controller classes that mediate between the Vie
 % ============================================================
 \paragraph{Class C\_ShipmentController}
 \begin{itemize}
-    \item \textbf{Description:} Manages order dispatch, carrier tracking recording, and final stock deduction (O8) through the \texttt{ShippingProvider} integration layer.
+    \item \textbf{Description:} Manages order dispatch, carrier tracking recording, and final stock deduction (O8) through the \texttt{Shipping\allowbreak{}Provider} integration layer.
     \item \textbf{Attributes:}
 \end{itemize}
 
@@ -4176,14 +4180,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{shipping\_provider} & \texttt{ShippingProvider} & private & Active implementation (manual tracking entry or future carrier API). \\
+\texttt{shipping\_\allowbreak{}provider} & \texttt{Shipping\allowbreak{}Provider} & private & Active implementation (manual tracking entry or future carrier API). \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_ShipmentController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Shipment\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4192,19 +4196,19 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{shipOrder()} & \texttt{order\_\allowbreak{}id: int,\newline carrier: string,\newline tracking\_\allowbreak{}code: string} & Success / Errors & public & Validates \texttt{In Preparation} and payment status, saves \texttt{M\_Shipment}, deducts actual and reserved stock, sets status to \texttt{Shipped}, and sends N1 (O8). \\
-\texttt{createShipmentViaApi()} & \texttt{order\_\allowbreak{}id: int} & \texttt{M\_Shipment} / Errors & public & Calls the configured \texttt{ShippingProvider} API to create a shipment and obtain carrier and tracking code for \texttt{V\_ShipOrderPage} (O8). \\
-\texttt{getShipmentByOrder()} & \texttt{order\_\allowbreak{}id: int} & \texttt{M\_Shipment} & public & Retrieves carrier and tracking information for an order. \\
+\texttt{shipOrder()} & \texttt{order\_\allowbreak{}id: int,\newline carrier: string,\newline tracking\_\allowbreak{}code: string} & Success / Errors & public & Validates \texttt{In Preparation} and payment status, saves \texttt{M\_\allowbreak{}Shipment}, deducts actual and reserved stock, sets status to \texttt{Shipped}, and sends N1 (O8). \\
+\texttt{create\allowbreak{}Shipment\allowbreak{}Via\allowbreak{}Api()} & \texttt{order\_\allowbreak{}id: int} & \texttt{M\_\allowbreak{}Shipment} / Errors & public & Calls the configured \texttt{Shipping\allowbreak{}Provider} API to create a shipment and obtain carrier and tracking code for \texttt{V\_\allowbreak{}Ship\allowbreak{}Order\allowbreak{}Page} (O8). \\
+\texttt{get\allowbreak{}Shipment\allowbreak{}By\allowbreak{}Order()} & \texttt{order\_\allowbreak{}id: int} & \texttt{M\_\allowbreak{}Shipment} & public & Retrieves carrier and tracking information for an order. \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_ShipmentController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Shipment\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4221,14 +4225,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{shop\_settings} & \texttt{M\_ShopSettings} & private & Reference to read the configured review moderation mode. \\
+\texttt{shop\_\allowbreak{}settings} & \texttt{M\_\allowbreak{}ShopSettings} & private & Reference to read the configured review moderation mode. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_ReviewController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Review\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4237,22 +4241,22 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{getReviewFormData()} & \texttt{customer\_\allowbreak{}id: int,\newline order\_\allowbreak{}item\_\allowbreak{}id: int} & dict / Error & public & Verifies ownership and \texttt{canBeReviewed()}, and returns \texttt{order\_item}, \texttt{order\_code}, \texttt{product}, and \texttt{existing\_review} for \texttt{V\_WriteReviewPage} (C13). \\
-\texttt{submitOrEditReview()} & \texttt{customer\_\allowbreak{}id: int,\newline order\_\allowbreak{}item\_\allowbreak{}id: int,\newline rating: int,\newline comment: string} & Success / Errors & public & Verifies \texttt{canBeReviewed()}, validates input, and saves review as \texttt{Pending} or \texttt{Published} (C13). \\
-\texttt{listReviews()} & \texttt{status\_\allowbreak{}filter: string} & list of \texttt{M\_Review} & public & Returns customer reviews for \texttt{V\_ReviewListPage} (O10). \\
-\texttt{getReviewDetails()} & \texttt{review\_\allowbreak{}id: int} & dict / Error & public & Fetches a review via \texttt{M\_Review.findById()} together with \texttt{product\_name} and \texttt{customer\_name} for \texttt{V\_ReviewListPage} (O10). \\
-\texttt{moderateReview()} & \texttt{review\_\allowbreak{}id: int,\newline action: string} & Success / Failure & public & Approves (\texttt{Published}) or hides (\texttt{Hidden}) a review and updates the product page (O10). \\
-\texttt{replyToReview()} & \texttt{review\_\allowbreak{}id: int,\newline reply\_\allowbreak{}text: string} & Success / Errors & public & Saves the shop owner's reply and timestamp on a review (O10). \\
+\texttt{get\allowbreak{}Review\allowbreak{}Form\allowbreak{}Data()} & \texttt{customer\_\allowbreak{}id: int,\newline order\_\allowbreak{}item\_\allowbreak{}id: int} & dict / Error & public & Verifies ownership and \texttt{can\allowbreak{}Be\allowbreak{}Reviewed()}, and returns \texttt{order\_\allowbreak{}item}, \texttt{order\_\allowbreak{}code}, \texttt{product}, and \texttt{existing\_\allowbreak{}review} for \texttt{V\_\allowbreak{}Write\allowbreak{}Review\allowbreak{}Page} (C13). \\
+\texttt{submit\allowbreak{}Or\allowbreak{}Edit\allowbreak{}Review()} & \texttt{customer\_\allowbreak{}id: int,\newline order\_\allowbreak{}item\_\allowbreak{}id: int,\newline rating: int,\newline comment: string} & Success / Errors & public & Verifies \texttt{can\allowbreak{}Be\allowbreak{}Reviewed()}, validates input, and saves review as \texttt{Pending} or \texttt{Published} (C13). \\
+\texttt{listReviews()} & \texttt{status\_\allowbreak{}filter: string} & list of \texttt{M\_\allowbreak{}Review} & public & Returns customer reviews for \texttt{V\_\allowbreak{}Review\allowbreak{}List\allowbreak{}Page} (O10). \\
+\texttt{get\allowbreak{}Review\allowbreak{}Details()} & \texttt{review\_\allowbreak{}id: int} & dict / Error & public & Fetches a review via \texttt{M\_\allowbreak{}Review.\allowbreak{}find\allowbreak{}By\allowbreak{}Id()} together with \texttt{product\_\allowbreak{}name} and \texttt{customer\_\allowbreak{}name} for \texttt{V\_\allowbreak{}Review\allowbreak{}List\allowbreak{}Page} (O10). \\
+\texttt{moderate\allowbreak{}Review()} & \texttt{review\_\allowbreak{}id: int,\newline action: string} & Success / Failure & public & Approves (\texttt{Published}) or hides (\texttt{Hidden}) a review and updates the product page (O10). \\
+\texttt{reply\allowbreak{}To\allowbreak{}Review()} & \texttt{review\_\allowbreak{}id: int,\newline reply\_\allowbreak{}text: string} & Success / Errors & public & Saves the shop owner's reply and timestamp on a review (O10). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_ReviewController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Review\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4269,14 +4273,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{best\_seller\_limit} & int & private & Maximum number of top-selling products included in the report. \\
+\texttt{best\_\allowbreak{}seller\_\allowbreak{}limit} & int & private & Maximum number of top-selling products included in the report. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_ReportController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Report\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4285,17 +4289,17 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{generateSalesReport()} & \texttt{date\_\allowbreak{}from: date,\newline date\_\allowbreak{}to: date} & dict & public & Computes valid order count, completed-order revenue, best sellers, and current low-stock products (returns zero sales metrics if no orders exist) (O11). \\
+\texttt{generate\allowbreak{}Sales\allowbreak{}Report()} & \texttt{date\_\allowbreak{}from: date,\newline date\_\allowbreak{}to: date} & dict & public & Computes valid order count, completed-order revenue, best sellers, and current low-stock products (returns zero sales metrics if no orders exist) (O11). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_ReportController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Report\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4312,14 +4316,14 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{settings\_model} & \texttt{M\_ShopSettings} & private & Singleton model instance holding current shop settings. \\
+\texttt{settings\_\allowbreak{}model} & \texttt{M\_\allowbreak{}ShopSettings} & private & Singleton model instance holding current shop settings. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_ShopSettingsController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Shop\allowbreak{}Settings\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4328,18 +4332,18 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{getSettings()} & None & \texttt{M\_ShopSettings} & public & Loads current payment, shipping, and general settings for \texttt{V\_ShopSettingsPage} (A1). \\
-\texttt{saveSettings()} & \texttt{shop\_\allowbreak{}name: string,\newline shop\_\allowbreak{}address: string,\newline shop\_\allowbreak{}phone: string,\newline shop\_\allowbreak{}email: string,\newline payment\_\allowbreak{}provider: string,\newline bank\_\allowbreak{}transfer\_\allowbreak{}enabled: boolean,\newline cod\_\allowbreak{}enabled: boolean,\newline bank\_\allowbreak{}name: string,\newline bank\_\allowbreak{}account\_\allowbreak{}number: string,\newline bank\_\allowbreak{}account\_\allowbreak{}holder: string,\newline payment\_\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}hours: int,\newline shipping\_\allowbreak{}provider: string,\newline shipping\_\allowbreak{}fee: int,\newline low\_\allowbreak{}stock\_\allowbreak{}threshold: int,\newline review\_\allowbreak{}moderation: string,\newline privacy\_\allowbreak{}policy: string,\newline return\_\allowbreak{}policy: string} & Success / Errors & public & Delegates typed parameters to \texttt{updatePaymentSettings()}, \texttt{updateShippingSettings()}, and \texttt{updateGeneralSettings()} on \texttt{M\_ShopSettings}, then calls \texttt{save()} only if all three return no errors (A1). \\
+\texttt{getSettings()} & None & \texttt{M\_\allowbreak{}ShopSettings} & public & Loads current payment, shipping, and general settings for \texttt{V\_\allowbreak{}Shop\allowbreak{}Settings\allowbreak{}Page} (A1). \\
+\texttt{saveSettings()} & \texttt{shop\_\allowbreak{}name: string,\newline shop\_\allowbreak{}address: string,\newline shop\_\allowbreak{}phone: string,\newline shop\_\allowbreak{}email: string,\newline payment\_\allowbreak{}provider: string,\newline bank\_\allowbreak{}transfer\_\allowbreak{}enabled: boolean,\newline cod\_\allowbreak{}enabled: boolean,\newline bank\_\allowbreak{}name: string,\newline bank\_\allowbreak{}account\_\allowbreak{}number: string,\newline bank\_\allowbreak{}account\_\allowbreak{}holder: string,\newline payment\_\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}hours: int,\newline shipping\_\allowbreak{}provider: string,\newline shipping\_\allowbreak{}fee: int,\newline low\_\allowbreak{}stock\_\allowbreak{}threshold: int,\newline review\_\allowbreak{}moderation: string,\newline privacy\_\allowbreak{}policy: string,\newline return\_\allowbreak{}policy: string} & Success / Errors & public & Delegates typed parameters to \texttt{update\allowbreak{}Payment\allowbreak{}Settings()}, \texttt{update\allowbreak{}Shipping\allowbreak{}Settings()}, and \texttt{update\allowbreak{}General\allowbreak{}Settings()} on \texttt{M\_\allowbreak{}ShopSettings}, then calls \texttt{save()} only if all three return no errors (A1). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_ShopSettingsController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Shop\allowbreak{}Settings\allowbreak{}Controller} class}
 \end{table}
 
 % ============================================================
@@ -4356,15 +4360,15 @@ The Control package contains the controller classes that mediate between the Vie
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} c X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} c X@{}}
 \toprule
 \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{notification\_provider} & \texttt{NotificationProvider} & private & Integration interface wrapping the configured external email service. \\
-\texttt{max\_retry\_attempts} & int & private & Maximum number of retry attempts for failed email deliveries. \\
+\texttt{notification\_\allowbreak{}provider} & \texttt{Notification\allowbreak{}Provider} & private & Integration interface wrapping the configured external email service. \\
+\texttt{max\_\allowbreak{}retry\_\allowbreak{}attempts} & int & private & Maximum number of retry attempts for failed email deliveries. \\
 \bottomrule
 \end{tabularx}
-\caption{Attributes of the \texttt{C\_NotificationController} class}
+\caption{Attributes of the \texttt{C\_\allowbreak{}Notification\allowbreak{}Controller} class}
 \end{table}
 
 \begin{itemize}
@@ -4373,20 +4377,20 @@ The Control package contains the controller classes that mediate between the Vie
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} c X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c X@{}}
 \toprule
 \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\
 \midrule
-\texttt{getNotificationSettings()} & None & \texttt{M\_NotificationSettings} & public & Loads the current email provider and sender configuration for \texttt{V\_NotificationSettingsPage} (A2). \\
-\texttt{saveAndTestSettings()} & \texttt{provider: string,\newline credentials: string,\newline sender\_\allowbreak{}name: string,\newline sender\_\allowbreak{}email: string,\newline admin\_\allowbreak{}email: string} & Success / Error & public & Validates inputs via \texttt{M\_NotificationSettings.update()}, sends a test email to \texttt{admin\_email}, and calls \texttt{save()} only if accepted (A2). \\
-\texttt{sendNotification()} & \texttt{recipient\_\allowbreak{}email: string,\newline event\_\allowbreak{}type: string,\newline payload: dict} & None & public & Builds the email from a template, dispatches via \texttt{NotificationProvider}, and logs result in \texttt{M\_NotificationLog} (N1). \\
-\texttt{retryFailedNotifications()} & None & None & public & Processes pending retries from \texttt{M\_NotificationLog} up to \texttt{max\_retry\_attempts} without blocking order flows (N1). \\
+\texttt{get\allowbreak{}Notification\allowbreak{}Settings()} & None & \texttt{M\_\allowbreak{}Notification\allowbreak{}Settings} & public & Loads the current email provider and sender configuration for \texttt{V\_\allowbreak{}Notification\allowbreak{}Settings\allowbreak{}Page} (A2). \\
+\texttt{save\allowbreak{}And\allowbreak{}Test\allowbreak{}Settings()} & \texttt{provider: string,\newline credentials: string,\newline sender\_\allowbreak{}name: string,\newline sender\_\allowbreak{}email: string,\newline admin\_\allowbreak{}email: string} & Success / Error & public & Validates inputs via \texttt{M\_\allowbreak{}Notification\allowbreak{}Settings.\allowbreak{}update()}, sends a test email to \texttt{admin\_\allowbreak{}email}, and calls \texttt{save()} only if accepted (A2). \\
+\texttt{send\allowbreak{}Notification()} & \texttt{recipient\_\allowbreak{}email: string,\newline event\_\allowbreak{}type: string,\newline payload: dict} & None & public & Builds the email from a template, dispatches via \texttt{Notification\allowbreak{}Provider}, and logs result in \texttt{M\_\allowbreak{}Notification\allowbreak{}Log} (N1). \\
+\texttt{retry\allowbreak{}Failed\allowbreak{}Notifications()} & None & None & public & Processes pending retries from \texttt{M\_\allowbreak{}Notification\allowbreak{}Log} up to \texttt{max\_\allowbreak{}retry\_\allowbreak{}attempts} without blocking order flows (N1). \\
 \bottomrule
 \end{tabularx}
-\caption{Methods of the \texttt{C\_NotificationController} class}
+\caption{Methods of the \texttt{C\_\allowbreak{}Notification\allowbreak{}Controller} class}
 \end{table}
 
 \subsection{Data Storage Design}
@@ -4395,20 +4399,22 @@ The Control package contains the controller classes that mediate between the Vie
 
 The relational database for the Handmade Shop Online Store \& Management System is designed to support the daily operations of a single home-based shop using PostgreSQL or SQLite. All tables are mapped directly from the domain classes in the Model package to maintain data integrity, prevent overselling through atomic stock reservation, and preserve historical order snapshots even when products or customization options are modified later.
 
-Core account and address data are stored in \texttt{users}, \texttt{customers}, and \texttt{password\_reset\_tokens}. Catalog, customization, and inventory tracking are managed by \texttt{categories}, \texttt{products}, \texttt{customization\_options}, and \texttt{stock\_records}. The purchasing and fulfillment lifecycle is captured across \texttt{carts}, \texttt{cart\_items}, \texttt{orders}, \texttt{order\_items}, \texttt{selected\_options}, \texttt{payments}, and \texttt{shipments}. Finally, customer feedback, shop-wide configuration, and email delivery tracking are stored in \texttt{reviews}, \texttt{shop\_settings}, \texttt{notification\_settings}, and \texttt{notification\_logs}.
+Core account and address data are stored in \texttt{users}, \texttt{customers}, and \texttt{password\_\allowbreak{}reset\_\allowbreak{}tokens}. Catalog, customization, and inventory tracking are managed by \texttt{categories}, \texttt{products}, \texttt{customization\_\allowbreak{}options}, and \texttt{stock\_\allowbreak{}records}. The purchasing and fulfillment lifecycle is captured across \texttt{carts}, \texttt{cart\_\allowbreak{}items}, \texttt{orders}, \texttt{order\_\allowbreak{}items}, \texttt{selected\_\allowbreak{}options}, \texttt{payments}, and \texttt{shipments}. Finally, customer feedback, shop-wide configuration, and email delivery tracking are stored in \texttt{reviews}, \texttt{shop\_\allowbreak{}settings}, \texttt{notification\_\allowbreak{}settings}, and \texttt{notification\_\allowbreak{}logs}.
 
+\begin{landscape}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{report_images/Storage.png}
+    \includegraphics[width=0.95\linewidth,height=0.80\textheight,keepaspectratio]{report_images/Storage.png}
     \caption{Entity-Relationship Diagram (ERD) of the Handmade Shop System}
     \label{fig:erd}
 \end{figure}
+\end{landscape}
 
 \hypertarget{DB_Overview}{}
 \begin{table}[H]
 \centering
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.06\textwidth} >{\bfseries}p{0.26\textwidth} X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Table Name} & \textbf{Description} \\
 \midrule
@@ -4416,20 +4422,20 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 2 & \texttt{customers} & Stores saved shipping address details for registered customers (1--1 specialization of \texttt{users}). \\
 3 & \texttt{categories} & Stores product categories used to organize and filter the shop catalog. \\
 4 & \texttt{products} & Stores catalog items including pricing in VND, production lead time, stock, reserved quantity, and visibility. \\
-5 & \texttt{customization\_options} & Defines the customization options (choice or text) and surcharges offered for each product. \\
-6 & \texttt{stock\_records} & Records every stock adjustment and shipment deduction to maintain an auditable stock history. \\
+5 & \texttt{customization\_\allowbreak{}options} & Defines the customization options (choice or text) and surcharges offered for each product. \\
+6 & \texttt{stock\_\allowbreak{}records} & Records every stock adjustment and shipment deduction to maintain an auditable stock history. \\
 7 & \texttt{carts} & Stores active shopping carts linked either to a registered customer or to a guest browser session. \\
-8 & \texttt{cart\_items} & Stores individual products and quantities placed inside a shopping cart. \\
+8 & \texttt{cart\_\allowbreak{}items} & Stores individual products and quantities placed inside a shopping cart. \\
 9 & \texttt{orders} & Stores customer and guest orders, shipping details, financial totals, payment deadlines, and order status. \\
-10 & \texttt{order\_items} & Stores immutable snapshots of ordered products, unit prices (including surcharges), and quantities. \\
-11 & \texttt{selected\_options} & Stores customization choices attached to either a cart item or an order item, preserving option names and surcharges. \\
+10 & \texttt{order\_\allowbreak{}items} & Stores immutable snapshots of ordered products, unit prices (including surcharges), and quantities. \\
+11 & \texttt{selected\_\allowbreak{}options} & Stores customization choices attached to either a cart item or an order item, preserving option names and surcharges. \\
 12 & \texttt{payments} & Records payment method, status, transfer reference, amount, and confirmation timestamp for each order. \\
 13 & \texttt{shipments} & Records carrier name, tracking code, and dispatch timestamp for shipped orders. \\
 14 & \texttt{reviews} & Stores customer product ratings, comments, moderation status, and owner replies (one review per purchased item). \\
-15 & \texttt{shop\_settings} & Singleton table storing shop profile, payment/shipping configurations, low-stock threshold, moderation mode, and policies. \\
-16 & \texttt{notification\_settings} & Singleton table storing email provider configuration, encrypted credentials, and sender identity. \\
-17 & \texttt{notification\_logs} & Logs every outgoing email notification, delivery status, error message, and retry count. \\
-18 & \texttt{password\_reset\_tokens} & Stores hashed, time-limited, single-use tokens for password reset requests. \\
+15 & \texttt{shop\_\allowbreak{}settings} & Singleton table storing shop profile, payment/shipping configurations, low-stock threshold, moderation mode, and policies. \\
+16 & \texttt{notification\_\allowbreak{}settings} & Singleton table storing email provider configuration, encrypted credentials, and sender identity. \\
+17 & \texttt{notification\_\allowbreak{}logs} & Logs every outgoing email notification, delivery status, error message, and retry count. \\
+18 & \texttt{password\_\allowbreak{}reset\_\allowbreak{}tokens} & Stores hashed, time-limited, single-use tokens for password reset requests. \\
 \bottomrule
 \end{tabularx}
 \caption{Overview of Database Tables}
@@ -4441,20 +4447,20 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_users}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{user\_id} & INT & No & PK, Auto Increment & Unique identifier of the user. \\
-2 & \texttt{full\_name} & VARCHAR(100) & No & NOT NULL & Full name of the user. \\
+1 & \texttt{user\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the user. \\
+2 & \texttt{full\_\allowbreak{}name} & VARCHAR(100) & No & NOT NULL & Full name of the user. \\
 3 & \texttt{email} & VARCHAR(150) & No & UNIQUE, NOT NULL & Email address used for login and notifications. \\
 4 & \texttt{phone} & VARCHAR(15) & Yes & -- & Vietnamese contact phone number. \\
-5 & \texttt{password\_hash} & VARCHAR(255) & No & NOT NULL & Hashed password for secure authentication. \\
+5 & \texttt{password\_\allowbreak{}hash} & VARCHAR(255) & No & NOT NULL & Hashed password for secure authentication. \\
 6 & \texttt{role} & VARCHAR(20) & No & CHECK (\texttt{customer}, \texttt{owner}) & Role of the user (shop owner also holds admin role). \\
-7 & \texttt{created\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the account was created. \\
+7 & \texttt{created\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the account was created. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{users}}
@@ -4464,15 +4470,15 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_customers}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{user\_id} & INT & No & PK, FK (\texttt{users}) & References the corresponding registered user account. \\
-2 & \texttt{address\_line} & VARCHAR(255) & Yes & -- & House number and street address. \\
+1 & \texttt{user\_\allowbreak{}id} & INT & No & PK, FK (\texttt{users}) & References the corresponding registered user account. \\
+2 & \texttt{address\_\allowbreak{}line} & VARCHAR(255) & Yes & -- & House number and street address. \\
 3 & \texttt{ward} & VARCHAR(100) & Yes & -- & Ward or commune. \\
 4 & \texttt{province} & VARCHAR(100) & Yes & -- & Province or centrally-governed city. \\
 \bottomrule
@@ -4484,14 +4490,14 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_categories}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{category\_id} & INT & No & PK, Auto Increment & Unique identifier of the category. \\
+1 & \texttt{category\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the category. \\
 2 & \texttt{name} & VARCHAR(100) & No & UNIQUE, NOT NULL & Display name of the category. \\
 3 & \texttt{description} & TEXT & Yes & -- & Short description of the category. \\
 \bottomrule
@@ -4503,24 +4509,24 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_products}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{product\_id} & INT & No & PK, Auto Increment & Unique identifier of the product. \\
-2 & \texttt{category\_id} & INT & No & FK (\texttt{categories}) & Category to which the product belongs. \\
+1 & \texttt{product\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the product. \\
+2 & \texttt{category\_\allowbreak{}id} & INT & Yes & FK (\texttt{categories}) & Category to which the product belongs (optional). \\
 3 & \texttt{name} & VARCHAR(150) & No & NOT NULL & Product name displayed in the catalog. \\
-4 & \texttt{description} & TEXT & No & NOT NULL & Detailed description of the handmade product. \\
+4 & \texttt{description} & TEXT & Yes & -- & Optional detailed description of the handmade product. \\
 5 & \texttt{price} & INT & No & CHECK ($\ge 0$) & Base selling price in VND. \\
-6 & \texttt{images} & TEXT & No & NOT NULL & JSON array of image file paths/URLs. \\
-7 & \texttt{lead\_time\_days} & INT & No & CHECK ($\ge 0$) & Estimated production lead time in days. \\
+6 & \texttt{images} & TEXT & Yes & -- & Optional JSON array of image file paths/URLs. \\
+7 & \texttt{lead\_\allowbreak{}time\_\allowbreak{}days} & INT & No & CHECK ($\ge 0$) & Estimated production lead time in days. \\
 8 & \texttt{stock} & INT & No & CHECK ($\ge 0$) & Total physical quantity in stock. \\
-9 & \texttt{reserved\_quantity} & INT & No & DEFAULT 0, CHECK ($\ge 0$) & Quantity reserved by active unshipped orders. \\
-10 & \texttt{is\_published} & BOOLEAN & No & DEFAULT TRUE & \texttt{FALSE} when hidden by the owner. \\
-11 & \texttt{created\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the product was created. \\
+9 & \texttt{reserved\_\allowbreak{}quantity} & INT & No & DEFAULT 0, CHECK ($\ge 0$) & Quantity reserved by active unshipped orders. \\
+10 & \texttt{is\_\allowbreak{}published} & BOOLEAN & No & DEFAULT TRUE & \texttt{FALSE} when hidden by the owner. \\
+11 & \texttt{created\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the product was created. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{products}}
@@ -4530,63 +4536,63 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_customization_options}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{option\_id} & INT & No & PK, Auto Increment & Unique identifier of the customization option. \\
-2 & \texttt{product\_id} & INT & No & FK (\texttt{products}) & Product that offers this option. \\
+1 & \texttt{option\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the customization option. \\
+2 & \texttt{product\_\allowbreak{}id} & INT & No & FK (\texttt{products}) & Product that offers this option. \\
 3 & \texttt{name} & VARCHAR(100) & No & NOT NULL & Option label (e.g.\ Size, Colour, Engraved text). \\
 4 & \texttt{type} & VARCHAR(20) & No & CHECK (\texttt{choice}, \texttt{text}) & Input type of the customization option. \\
-5 & \texttt{allowed\_values} & TEXT & Yes & -- & JSON array of selectable values (for \texttt{choice} type). \\
-6 & \texttt{max\_length} & INT & Yes & CHECK ($> 0$) & Maximum character length (for \texttt{text} type). \\
+5 & \texttt{allowed\_\allowbreak{}values} & TEXT & Yes & -- & JSON array of selectable values (for \texttt{choice} type). \\
+6 & \texttt{max\_\allowbreak{}length} & INT & Yes & CHECK ($> 0$) & Maximum character length (for \texttt{text} type). \\
 7 & \texttt{surcharge} & INT & No & DEFAULT 0, CHECK ($\ge 0$) & Additional fee in VND when chosen. \\
-8 & \texttt{is\_required} & BOOLEAN & No & DEFAULT FALSE & Whether the customer must provide a value. \\
+8 & \texttt{is\_\allowbreak{}required} & BOOLEAN & No & DEFAULT FALSE & Whether the customer must provide a value. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{customization\_options}}
+\caption{Table \texttt{customization\_\allowbreak{}options}}
 \end{table}
 
 % 6. stock_records
 \hypertarget{TB_stock_records}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{record\_id} & INT & No & PK, Auto Increment & Unique identifier of the stock log entry. \\
-2 & \texttt{product\_id} & INT & No & FK (\texttt{products}) & Product whose stock level changed. \\
+1 & \texttt{record\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the stock log entry. \\
+2 & \texttt{product\_\allowbreak{}id} & INT & No & FK (\texttt{products}) & Product whose stock level changed. \\
 3 & \texttt{change} & INT & No & NOT NULL & Quantity delta (positive for restock, negative for deduction). \\
-4 & \texttt{stock\_after} & INT & No & CHECK ($\ge 0$) & Resulting total stock after the change. \\
-5 & \texttt{reason} & VARCHAR(100) & No & NOT NULL & Reason for change (e.g.\ initial stock, restock, shipped order). \\
-6 & \texttt{created\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the stock change occurred. \\
+4 & \texttt{stock\_\allowbreak{}after} & INT & No & CHECK ($\ge 0$) & Resulting total stock after the change. \\
+5 & \texttt{reason} & VARCHAR(100) & Yes & -- & Optional reason for change (e.g.\ initial stock, restock, shipped order). \\
+6 & \texttt{created\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the stock change occurred. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{stock\_records}}
+\caption{Table \texttt{stock\_\allowbreak{}records}}
 \end{table}
 
 % 7. carts
 \hypertarget{TB_carts}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{cart\_id} & INT & No & PK, Auto Increment & Unique identifier of the shopping cart. \\
-2 & \texttt{customer\_id} & INT & Yes & FK (\texttt{customers}), UNIQUE & Owner of the cart; \texttt{NULL} for a guest session. \\
-3 & \texttt{session\_id} & VARCHAR(128) & Yes & UNIQUE & Browser session identifier holding a guest's cart. \\
-4 & \texttt{updated\_at} & DATETIME & No & DEFAULT NOW() & Timestamp of the last cart modification. \\
+1 & \texttt{cart\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the shopping cart. \\
+2 & \texttt{customer\_\allowbreak{}id} & INT & Yes & FK (\texttt{customers}), UNIQUE & Owner of the cart; \texttt{NULL} for a guest session. \\
+3 & \texttt{session\_\allowbreak{}id} & VARCHAR(128) & Yes & UNIQUE & Browser session identifier holding a guest's cart. \\
+4 & \texttt{updated\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp of the last cart modification. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{carts}}
@@ -4596,48 +4602,48 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_cart_items}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{cart\_item\_id} & INT & No & PK, Auto Increment & Unique identifier of the cart item. \\
-2 & \texttt{cart\_id} & INT & No & FK (\texttt{carts}) & Cart containing this item. \\
-3 & \texttt{product\_id} & INT & No & FK (\texttt{products}) & Product added to the cart. \\
+1 & \texttt{cart\_\allowbreak{}item\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the cart item. \\
+2 & \texttt{cart\_\allowbreak{}id} & INT & No & FK (\texttt{carts}) & Cart containing this item. \\
+3 & \texttt{product\_\allowbreak{}id} & INT & No & FK (\texttt{products}) & Product added to the cart. \\
 4 & \texttt{quantity} & INT & No & CHECK ($> 0$) & Quantity selected by the customer. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{cart\_items}}
+\caption{Table \texttt{cart\_\allowbreak{}items}}
 \end{table}
 
 % 9. orders
 \hypertarget{TB_orders}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{order\_id} & INT & No & PK, Auto Increment & Unique identifier of the order. \\
-2 & \texttt{order\_code} & VARCHAR(32) & No & UNIQUE, NOT NULL & Human-readable code used for order tracking. \\
-3 & \texttt{customer\_id} & INT & Yes & FK (\texttt{customers}) & Customer who placed the order; \texttt{NULL} for guests. \\
-4 & \texttt{recipient\_name} & VARCHAR(100) & No & NOT NULL & Full name of the delivery recipient. \\
+1 & \texttt{order\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the order. \\
+2 & \texttt{order\_\allowbreak{}code} & VARCHAR(32) & No & UNIQUE, NOT NULL & Human-readable code used for order tracking. \\
+3 & \texttt{customer\_\allowbreak{}id} & INT & Yes & FK (\texttt{customers}) & Customer who placed the order; \texttt{NULL} for guests. \\
+4 & \texttt{recipient\_\allowbreak{}name} & VARCHAR(100) & No & NOT NULL & Full name of the delivery recipient. \\
 5 & \texttt{phone} & VARCHAR(15) & No & NOT NULL & Recipient contact phone number. \\
 6 & \texttt{email} & VARCHAR(150) & No & NOT NULL & Contact email for notifications and guest tracking. \\
-7 & \texttt{shipping\_address} & TEXT & No & NOT NULL & Full Vietnamese delivery address. \\
+7 & \texttt{shipping\_\allowbreak{}address} & TEXT & No & NOT NULL & Full Vietnamese delivery address. \\
 8 & \texttt{status} & VARCHAR(30) & No & DEFAULT \texttt{'Pending Confirmation'} & Order lifecycle status (\texttt{Pending Confirmation}, \texttt{Confirmed}, \texttt{In Preparation}, \texttt{Shipped}, \texttt{Completed}, \texttt{Rejected}, \texttt{Cancelled}). \\
-9 & \texttt{items\_total} & INT & No & CHECK ($\ge 0$) & Subtotal of all ordered items in VND. \\
-10 & \texttt{shipping\_fee} & INT & No & CHECK ($\ge 0$) & Shipping fee in VND copied from \texttt{shop\_settings} at checkout. \\
-11 & \texttt{total} & INT & No & CHECK ($\ge 0$) & Grand total payable in VND (\texttt{items\_total + shipping\_fee}). \\
-12 & \texttt{payment\_deadline} & DATETIME & Yes & -- & Deadline for bank transfer payment; \texttt{NULL} for COD. \\
-13 & \texttt{rejection\_reason} & TEXT & Yes & -- & Reason entered by the owner when rejecting an order. \\
-14 & \texttt{created\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the order was placed. \\
-15 & \texttt{completed\_at} & DATETIME & Yes & -- & Timestamp when the order was marked \texttt{Completed}. \\
+9 & \texttt{items\_\allowbreak{}total} & INT & No & CHECK ($\ge 0$) & Subtotal of all ordered items in VND. \\
+10 & \texttt{shipping\_\allowbreak{}fee} & INT & No & CHECK ($\ge 0$) & Shipping fee in VND copied from \texttt{shop\_\allowbreak{}settings} at checkout. \\
+11 & \texttt{total} & INT & No & CHECK ($\ge 0$) & Grand total payable in VND (\texttt{items\_\allowbreak{}total + shipping\_\allowbreak{}fee}). \\
+12 & \texttt{payment\_\allowbreak{}deadline} & DATETIME & Yes & -- & Deadline for bank transfer payment; \texttt{NULL} for COD. \\
+13 & \texttt{rejection\_\allowbreak{}reason} & TEXT & Yes & -- & Reason entered by the owner when rejecting an order. \\
+14 & \texttt{created\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the order was placed. \\
+15 & \texttt{completed\_\allowbreak{}at} & DATETIME & Yes & -- & Timestamp when the order was marked \texttt{Completed}. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{orders}}
@@ -4647,65 +4653,65 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_order_items}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{order\_item\_id} & INT & No & PK, Auto Increment & Unique identifier of the order line item. \\
-2 & \texttt{order\_id} & INT & No & FK (\texttt{orders}) & Parent order containing this item. \\
-3 & \texttt{product\_id} & INT & No & FK (\texttt{products}) & Reference to the ordered product. \\
-4 & \texttt{product\_name} & VARCHAR(150) & No & NOT NULL & Snapshot of product name at checkout time. \\
-5 & \texttt{unit\_price} & INT & No & CHECK ($\ge 0$) & Snapshot of unit price in VND including option surcharges. \\
+1 & \texttt{order\_\allowbreak{}item\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the order line item. \\
+2 & \texttt{order\_\allowbreak{}id} & INT & No & FK (\texttt{orders}) & Parent order containing this item. \\
+3 & \texttt{product\_\allowbreak{}id} & INT & No & FK (\texttt{products}) & Reference to the ordered product. \\
+4 & \texttt{product\_\allowbreak{}name} & VARCHAR(150) & No & NOT NULL & Snapshot of product name at checkout time. \\
+5 & \texttt{unit\_\allowbreak{}price} & INT & No & CHECK ($\ge 0$) & Snapshot of unit price in VND including option surcharges. \\
 6 & \texttt{quantity} & INT & No & CHECK ($> 0$) & Quantity ordered. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{order\_items}}
+\caption{Table \texttt{order\_\allowbreak{}items}}
 \end{table}
 
 % 11. selected_options
 \hypertarget{TB_selected_options}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{selected\_option\_id} & INT & No & PK, Auto Increment & Unique identifier of the selected option record. \\
-2 & \texttt{option\_id} & INT & Yes & FK (\texttt{customization\_options}) & Source option definition (set \texttt{NULL} if option is deleted). \\
-3 & \texttt{cart\_item\_id} & INT & Yes & FK (\texttt{cart\_items}) & Associated cart item; \texttt{NULL} for order items. \\
-4 & \texttt{order\_item\_id} & INT & Yes & FK (\texttt{order\_items}) & Associated order item; \texttt{NULL} for cart items. \\
-5 & \texttt{option\_name} & VARCHAR(100) & No & NOT NULL & Snapshot of option name at selection time. \\
+1 & \texttt{selected\_\allowbreak{}option\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the selected option record. \\
+2 & \texttt{option\_\allowbreak{}id} & INT & Yes & FK (\texttt{customization\_\allowbreak{}options}) & Source option definition (set \texttt{NULL} if option is deleted). \\
+3 & \texttt{cart\_\allowbreak{}item\_\allowbreak{}id} & INT & Yes & FK (\texttt{cart\_\allowbreak{}items}) & Associated cart item; \texttt{NULL} for order items. \\
+4 & \texttt{order\_\allowbreak{}item\_\allowbreak{}id} & INT & Yes & FK (\texttt{order\_\allowbreak{}items}) & Associated order item; \texttt{NULL} for cart items. \\
+5 & \texttt{option\_\allowbreak{}name} & VARCHAR(100) & No & NOT NULL & Snapshot of option name at selection time. \\
 6 & \texttt{value} & VARCHAR(255) & No & NOT NULL & Value chosen or entered by the customer. \\
 7 & \texttt{surcharge} & INT & No & DEFAULT 0, CHECK ($\ge 0$) & Snapshot of surcharge in VND at selection time. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{selected\_options}}
+\caption{Table \texttt{selected\_\allowbreak{}options}}
 \end{table}
 
 % 12. payments
 \hypertarget{TB_payments}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{payment\_id} & INT & No & PK, Auto Increment & Unique identifier of the payment record. \\
-2 & \texttt{order\_id} & INT & No & FK (\texttt{orders}), UNIQUE & Order associated with this payment (1--1). \\
-3 & \texttt{method} & VARCHAR(30) & No & CHECK (\texttt{bank\_transfer}, \texttt{cod}) & Payment method selected by the customer. \\
+1 & \texttt{payment\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the payment record. \\
+2 & \texttt{order\_\allowbreak{}id} & INT & No & FK (\texttt{orders}), UNIQUE & Order associated with this payment (1--1). \\
+3 & \texttt{method} & VARCHAR(30) & No & CHECK (\texttt{bank\_\allowbreak{}transfer}, \texttt{cod}) & Payment method selected by the customer. \\
 4 & \texttt{status} & VARCHAR(30) & No & NOT NULL & Payment status (\texttt{Awaiting Payment}, \texttt{Pay on Delivery}, \texttt{Paid}, \texttt{Cancelled}). \\
 5 & \texttt{amount} & INT & No & CHECK ($\ge 0$) & Amount payable in VND. \\
-6 & \texttt{transfer\_reference} & VARCHAR(64) & Yes & -- & Reference code for manual bank transfer matching. \\
-7 & \texttt{paid\_at} & DATETIME & Yes & -- & Timestamp when payment was confirmed. \\
+6 & \texttt{transfer\_\allowbreak{}reference} & VARCHAR(64) & Yes & -- & Reference code for manual bank transfer matching. \\
+7 & \texttt{paid\_\allowbreak{}at} & DATETIME & Yes & -- & Timestamp when payment was confirmed. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{payments}}
@@ -4715,18 +4721,18 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_shipments}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{shipment\_id} & INT & No & PK, Auto Increment & Unique identifier of the shipment record. \\
-2 & \texttt{order\_id} & INT & No & FK (\texttt{orders}), UNIQUE & Shipped order (1--1). \\
+1 & \texttt{shipment\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the shipment record. \\
+2 & \texttt{order\_\allowbreak{}id} & INT & No & FK (\texttt{orders}), UNIQUE & Shipped order (1--1). \\
 3 & \texttt{carrier} & VARCHAR(100) & No & NOT NULL & Shipping carrier name (e.g.\ GHTK, GHN). \\
-4 & \texttt{tracking\_code} & VARCHAR(100) & No & NOT NULL & Carrier tracking code provided manually or via API. \\
-5 & \texttt{shipped\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the order was dispatched. \\
+4 & \texttt{tracking\_\allowbreak{}code} & VARCHAR(100) & No & NOT NULL & Carrier tracking code provided manually or via API. \\
+5 & \texttt{shipped\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the order was dispatched. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{shipments}}
@@ -4736,23 +4742,23 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_reviews}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{review\_id} & INT & No & PK, Auto Increment & Unique identifier of the review. \\
-2 & \texttt{product\_id} & INT & No & FK (\texttt{products}) & Product being reviewed. \\
-3 & \texttt{customer\_id} & INT & No & FK (\texttt{customers}) & Registered customer who wrote the review. \\
-4 & \texttt{order\_item\_id} & INT & No & FK (\texttt{order\_items}), UNIQUE & Purchased order item (enforces one review per item). \\
+1 & \texttt{review\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the review. \\
+2 & \texttt{product\_\allowbreak{}id} & INT & No & FK (\texttt{products}) & Product being reviewed. \\
+3 & \texttt{customer\_\allowbreak{}id} & INT & No & FK (\texttt{customers}) & Registered customer who wrote the review. \\
+4 & \texttt{order\_\allowbreak{}item\_\allowbreak{}id} & INT & No & FK (\texttt{order\_\allowbreak{}items}), UNIQUE & Purchased order item (enforces one review per item). \\
 5 & \texttt{rating} & INT & No & CHECK (1--5) & Star rating from 1 to 5. \\
-6 & \texttt{comment} & TEXT & No & NOT NULL & Review text submitted by the customer. \\
+6 & \texttt{comment} & TEXT & Yes & -- & Optional review text submitted by the customer. \\
 7 & \texttt{status} & VARCHAR(20) & No & CHECK (\texttt{Pending}, \texttt{Published}, \texttt{Hidden}) & Visibility status controlled by moderation settings. \\
 8 & \texttt{reply} & TEXT & Yes & -- & Shop owner's public response to the review. \\
-9 & \texttt{created\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the review was submitted. \\
-10 & \texttt{replied\_at} & DATETIME & Yes & -- & Timestamp when the owner replied. \\
+9 & \texttt{created\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the review was submitted. \\
+10 & \texttt{replied\_\allowbreak{}at} & DATETIME & Yes & -- & Timestamp when the owner replied. \\
 \bottomrule
 \end{tabularx}
 \caption{Table \texttt{reviews}}
@@ -4762,101 +4768,101 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \hypertarget{TB_shop_settings}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{aggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{setting\_id} & INT & No & PK, CHECK ($= 1$) & Singleton identifier (only one record exists). \\
-2 & \texttt{shop\_name} & VARCHAR(150) & No & NOT NULL & Public name of the handmade shop. \\
-3 & \texttt{shop\_address} & TEXT & No & NOT NULL & Business address of the shop. \\
-4 & \texttt{shop\_phone} & VARCHAR(15) & No & NOT NULL & Public contact phone number. \\
-5 & \texttt{shop\_email} & VARCHAR(150) & No & NOT NULL & Public contact email address. \\
-6 & \texttt{payment\_provider} & VARCHAR(50) & No & DEFAULT \texttt{'manual'} & Active payment handler (\texttt{manual} or gateway name). \\
-7 & \texttt{bank\_transfer\_enabled} & BOOLEAN & No & DEFAULT TRUE & Enables or disables bank transfer at checkout. \\
-8 & \texttt{cod\_enabled} & BOOLEAN & No & DEFAULT TRUE & Enables or disables Cash on Delivery at checkout. \\
-9 & \texttt{bank\_name} & VARCHAR(100) & Yes & -- & Shop's bank name for manual transfers. \\
-10 & \texttt{bank\_account\_number} & VARCHAR(50) & Yes & -- & Bank account number displayed to customers. \\
-11 & \texttt{bank\_account\_holder} & VARCHAR(100) & Yes & -- & Account holder name for bank transfers. \\
-12 & \texttt{payment\_time\_limit\_hours} & INT & No & CHECK ($> 0$) & Hours allowed for customers to complete bank transfer. \\
-13 & \texttt{shipping\_provider} & VARCHAR(50) & No & DEFAULT \texttt{'manual'} & Active shipping handler (\texttt{manual} or carrier API). \\
-14 & \texttt{shipping\_fee} & INT & No & CHECK ($\ge 0$) & Default shipping fee per order in VND. \\
-15 & \texttt{low\_stock\_threshold} & INT & No & CHECK ($\ge 0$) & Stock level below which low-stock alerts trigger. \\
-16 & \texttt{review\_moderation} & VARCHAR(20) & No & CHECK (\texttt{manual}, \texttt{automatic}) & Controls whether new reviews wait for approval. \\
-17 & \texttt{privacy\_policy} & TEXT & No & NOT NULL & Privacy notice displayed on the storefront (Decree 13/2023). \\
-18 & \texttt{return\_policy} & TEXT & No & NOT NULL & Return and refund policy displayed on the storefront. \\
+1 & \texttt{setting\_\allowbreak{}id} & INT & No & PK, CHECK ($= 1$) & Singleton identifier (only one record exists). \\
+2 & \texttt{shop\_\allowbreak{}name} & VARCHAR(150) & No & NOT NULL & Public name of the handmade shop. \\
+3 & \texttt{shop\_\allowbreak{}address} & TEXT & No & NOT NULL & Business address of the shop. \\
+4 & \texttt{shop\_\allowbreak{}phone} & VARCHAR(15) & No & NOT NULL & Public contact phone number. \\
+5 & \texttt{shop\_\allowbreak{}email} & VARCHAR(150) & No & NOT NULL & Public contact email address. \\
+6 & \texttt{payment\_\allowbreak{}provider} & VARCHAR(50) & No & DEFAULT \texttt{'manual'} & Active payment handler (\texttt{manual} or gateway name). \\
+7 & \texttt{bank\_\allowbreak{}transfer\_\allowbreak{}enabled} & BOOLEAN & No & DEFAULT TRUE & Enables or disables bank transfer at checkout. \\
+8 & \texttt{cod\_\allowbreak{}enabled} & BOOLEAN & No & DEFAULT TRUE & Enables or disables Cash on Delivery at checkout. \\
+9 & \texttt{bank\_\allowbreak{}name} & VARCHAR(100) & Yes & -- & Shop's bank name for manual transfers. \\
+10 & \texttt{bank\_\allowbreak{}account\_\allowbreak{}number} & VARCHAR(50) & Yes & -- & Bank account number displayed to customers. \\
+11 & \texttt{bank\_\allowbreak{}account\_\allowbreak{}holder} & VARCHAR(100) & Yes & -- & Account holder name for bank transfers. \\
+12 & \texttt{payment\_\allowbreak{}time\_\allowbreak{}limit\_\allowbreak{}hours} & INT & No & CHECK ($> 0$) & Hours allowed for customers to complete bank transfer. \\
+13 & \texttt{shipping\_\allowbreak{}provider} & VARCHAR(50) & No & DEFAULT \texttt{'manual'} & Active shipping handler (\texttt{manual} or carrier API). \\
+14 & \texttt{shipping\_\allowbreak{}fee} & INT & No & CHECK ($\ge 0$) & Default shipping fee per order in VND. \\
+15 & \texttt{low\_\allowbreak{}stock\_\allowbreak{}threshold} & INT & No & CHECK ($\ge 0$) & Stock level below which low-stock alerts trigger. \\
+16 & \texttt{review\_\allowbreak{}moderation} & VARCHAR(20) & No & CHECK (\texttt{manual}, \texttt{automatic}) & Controls whether new reviews wait for approval. \\
+17 & \texttt{privacy\_\allowbreak{}policy} & TEXT & No & NOT NULL & Privacy notice displayed on the storefront (Decree 13/2023). \\
+18 & \texttt{return\_\allowbreak{}policy} & TEXT & No & NOT NULL & Return and refund policy displayed on the storefront. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{shop\_settings}}
+\caption{Table \texttt{shop\_\allowbreak{}settings}}
 \end{table}
 
 % 16. notification_settings
 \hypertarget{TB_notification_settings}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{setting\_id} & INT & No & PK, CHECK ($= 1$) & Singleton identifier (only one record exists). \\
+1 & \texttt{setting\_\allowbreak{}id} & INT & No & PK, CHECK ($= 1$) & Singleton identifier (only one record exists). \\
 2 & \texttt{provider} & VARCHAR(50) & No & NOT NULL & Email service provider (e.g.\ Gmail SMTP, SendGrid). \\
 3 & \texttt{credentials} & TEXT & No & NOT NULL & Encrypted SMTP password or API key. \\
-4 & \texttt{sender\_name} & VARCHAR(100) & No & NOT NULL & Display name shown as the email sender. \\
-5 & \texttt{sender\_email} & VARCHAR(150) & No & NOT NULL & Sender email address. \\
-6 & \texttt{updated\_at} & DATETIME & No & DEFAULT NOW() & Timestamp of the last configuration update. \\
+4 & \texttt{sender\_\allowbreak{}name} & VARCHAR(100) & No & NOT NULL & Display name shown as the email sender. \\
+5 & \texttt{sender\_\allowbreak{}email} & VARCHAR(150) & No & NOT NULL & Sender email address. \\
+6 & \texttt{updated\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp of the last configuration update. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{notification\_settings}}
+\caption{Table \texttt{notification\_\allowbreak{}settings}}
 \end{table}
 
 % 17. notification_logs
 \hypertarget{TB_notification_logs}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{log\_id} & INT & No & PK, Auto Increment & Unique identifier of the notification log entry. \\
-2 & \texttt{recipient\_email} & VARCHAR(150) & No & NOT NULL & Destination email address. \\
-3 & \texttt{event\_type} & VARCHAR(50) & No & NOT NULL & Triggering event (e.g.\ \texttt{order\_confirmed}, \texttt{password\_reset}). \\
+1 & \texttt{log\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the notification log entry. \\
+2 & \texttt{recipient\_\allowbreak{}email} & VARCHAR(150) & No & NOT NULL & Destination email address. \\
+3 & \texttt{event\_\allowbreak{}type} & VARCHAR(50) & No & NOT NULL & Triggering event (e.g.\ \texttt{order\_\allowbreak{}confirmed}, \texttt{password\_\allowbreak{}reset}). \\
 4 & \texttt{subject} & VARCHAR(200) & No & NOT NULL & Subject line of the sent email. \\
 5 & \texttt{status} & VARCHAR(20) & No & CHECK (\texttt{Sent}, \texttt{Retrying}, \texttt{Failed}) & Current delivery status. \\
-6 & \texttt{retry\_count} & INT & No & DEFAULT 0, CHECK ($\ge 0$) & Number of delivery attempts made so far. \\
-7 & \texttt{last\_error} & TEXT & Yes & -- & Error message recorded on the latest failed attempt. \\
-8 & \texttt{created\_at} & DATETIME & No & DEFAULT NOW() & Timestamp when the email was first queued/sent. \\
+6 & \texttt{retry\_\allowbreak{}count} & INT & No & DEFAULT 0, CHECK ($\ge 0$) & Number of delivery attempts made so far. \\
+7 & \texttt{last\_\allowbreak{}error} & TEXT & Yes & -- & Error message recorded on the latest failed attempt. \\
+8 & \texttt{created\_\allowbreak{}at} & DATETIME & No & DEFAULT NOW() & Timestamp when the email was first queued/sent. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{notification\_logs}}
+\caption{Table \texttt{notification\_\allowbreak{}logs}}
 \end{table}
 
 % 18. password_reset_tokens
 \hypertarget{TB_password_reset_tokens}{}
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.05\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.16\textwidth} X@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
-1 & \texttt{token\_id} & INT & No & PK, Auto Increment & Unique identifier of the reset token record. \\
-2 & \texttt{user\_id} & INT & No & FK (\texttt{users}) & User who requested the password reset. \\
-3 & \texttt{token\_hash} & VARCHAR(255) & No & UNIQUE, NOT NULL & Hashed value of the token sent in the reset link. \\
-4 & \texttt{expires\_at} & DATETIME & No & NOT NULL & Expiration timestamp of the reset link. \\
+1 & \texttt{token\_\allowbreak{}id} & INT & No & PK, Auto Increment & Unique identifier of the reset token record. \\
+2 & \texttt{user\_\allowbreak{}id} & INT & No & FK (\texttt{users}) & User who requested the password reset. \\
+3 & \texttt{token\_\allowbreak{}hash} & VARCHAR(255) & No & UNIQUE, NOT NULL & Hashed value of the token sent in the reset link. \\
+4 & \texttt{expires\_\allowbreak{}at} & DATETIME & No & NOT NULL & Expiration timestamp of the reset link. \\
 5 & \texttt{used} & BOOLEAN & No & DEFAULT FALSE & Indicates whether the token has already been redeemed. \\
 \bottomrule
 \end{tabularx}
-\caption{Table \texttt{password\_reset\_tokens}}
+\caption{Table \texttt{password\_\allowbreak{}reset\_\allowbreak{}tokens}}
 \end{table}
 
 \subsection{User Interface Design}
@@ -5053,6 +5059,11 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \toprule
     \textbf{Field} & \textbf{Description} \\
     \midrule
+    \textbf{Interface} & Product Details \\
+    \textbf{Content} & Displays product images (with thumbnails), name, base price in VND, stock status with available quantity, estimated production lead time, and description.\newline
+    Includes the dynamic customization options section (choice or text fields with surcharge indicators) that updates the displayed unit price as options are selected, a quantity selector, and an ``Add to Cart'' button (disabled and labelled ``Out of stock'' when unavailable).\newline
+    Below are the average rating and the list of published customer reviews with any shop owner replies. \\
+    \textbf{Condition} & The product exists and is published; no login is required. Customers select a product from the Homepage. \\
     \textbf{Use cases} & C3, C4 \\
     \textbf{Complexity} & Simple \\
     \bottomrule
@@ -5070,9 +5081,9 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \textbf{Field} & \textbf{Description} \\
     \midrule
     \textbf{Interface} & Shopping cart \\
-    \textbf{Content} & The page shows a list of the product in carts, including the name, customization options, price, quantity and the total cost. If the table is empty, show an `empty cart' notification.\newline
-    On the lower left of the table are further notice about quantities, warnings and current applying offers.\newline
-    On the right is the summary, with its subtotal, shipping fees, and the final total cost. There is an option to continue shopping. \\
+    \textbf{Content} & The page shows a list of the products in the cart, including the name, customization options, unit price, quantity, subtotal, and a remove action. If the table is empty, it shows an empty-cart notification and disables Check Out.\newline
+    Below the table is a notice area for quantity adjustments or stock-limit warnings.\newline
+    On the right is the order summary showing the subtotal, shipping fee (displayed as ``At checkout''), and total. There is also an option to continue shopping. \\
     \textbf{Condition} & None. Customers open the shop and select Cart in the header; no login or purchase of any product is required. \\
     \textbf{Use cases} & C5 \\
     \textbf{Complexity} & Simple \\
@@ -5091,7 +5102,7 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \textbf{Field} & \textbf{Description} \\
     \midrule
     \textbf{Interface} & Check out \\
-    \textbf{Content} & On the left of the page, there is a form to fill in the customer information, including the full name, phone number, email and the street address as required fields; and the city and district of the customer as conditional, if it is not of the same place as the store.\newline
+    \textbf{Content} & On the left of the page, there is a form to fill in the customer information, including full name, phone number, email, street address, ward/commune, and province/city.\newline
     On the right is the order summary, with the ordered products, each with its quantity and per-unit cost, the subtotal, additional fees (shipping) and the final cost, with a button to place order (enabled once finishing the form).\newline
     On the bottom, there are options to pay the order, and a notice that the order will be checked again, and a message will be thrown if the product is no longer available. \\
     \textbf{Condition} & Customers must have product(s) available in the cart and opt to check out (in C5); no login is required except to save and fill the forms automatically. \\
@@ -5113,7 +5124,7 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \midrule
     \textbf{Interface} & Order Placed and Payment Instructions \\
     \textbf{Content} & The page shows the successful placement of order, along with the code and the confirmation status.\newline
-    Below, if the customer chooses to pay through the bank account, show the instructions to bank payment, consisting of the information of the bank of the shop to transfer the money to. Otherwise, the panel tells the customer to pay when the order is received.\newline
+    Below, if the customer chooses to pay through the bank account, show the instructions to bank payment, consisting of the shop bank name, account number, account holder, amount in VND, payment deadline, and transfer reference. Otherwise, the panel tells the customer to pay when the order is received.\newline
     Below that, there are options to track order and to continue shopping. \\
     \textbf{Condition} & Customers must complete the order placement; no login is required. \\
     \textbf{Use cases} & C7 \\
@@ -5135,7 +5146,7 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \textbf{Interface} & Track order \\
     \textbf{Content} & At the start of the page, there are fields of order code and email of the recipient, filling the fields will have two possibilities:\newline
     If the order is not found, the lower part will show an ``Order not found'' message.\newline
-    Otherwise, it will show the order's progress, payment state, carrier service, the service's tracking code, estimated arrival time and its contents. \\
+    Otherwise, it will show the order's progress, payment state, carrier service, the service's tracking code, estimated production lead time and its contents. \\
     \textbf{Condition} & Customer has an order code and matching email (no login is required). \\
     \textbf{Use cases} & C8 \\
     \textbf{Complexity} & Simple \\
@@ -5359,9 +5370,9 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \textbf{Field} & \textbf{Description} \\
     \midrule
     \textbf{Interface} & Stock management \\
-    \textbf{Content} & The page shows the table of the stocks of all available products. The product's entry will have its name, stock number, status, last time of commit and the action to adjust.\newline
-    The Stock tab on the sidebar will be highlighted.\newline
-    If a product is selected, a form will be shown, including the name, the new stock number (required) and the reason for the change. On the bottom part there will be a table showing the commit history on the product's stock. \\
+    \textbf{Content} & The page shows the stock table for all products with product name, physical stock, status (Out of stock, Low stock, or In stock), last change date, and an Adjust action.\newline
+    The Stock tab on the sidebar is highlighted.\newline
+    When a product is selected, a panel displays current stock, reserved quantity, and available stock (read-only), alongside an adjustment form (new stock quantity required, reason optional) and the product's stock history table (date, change, new quantity). \\
     \textbf{Condition} & The product must exist to have its stock adjusted. \\
     \textbf{Use cases} & O3 \\
     \textbf{Complexity} & Simple \\
@@ -5382,7 +5393,7 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
     \textbf{Interface} & Order List \\
     \textbf{Content} & The page shows the list of all orders of the shop. At the top, there is a field containing the options for order status, payment options and order date to filter the orders.\newline
     The Order tab on the sidebar is highlighted.\newline
-    Below is the list of available/filtered orders, with the code, date of creation, customer's name, grand total (in VND), status and chosen payment method (clicking on it will direct to the order details). If the list is empty, the section shows a ``No suitable order'' message. \\
+    Below is the list of available/filtered orders, with the code, date of creation, customer's name, grand total (in VND), order status, and payment status (clicking on an order opens its details). If the list is empty, the section shows a ``No suitable order'' message. \\
     \textbf{Condition} & Shop owner must be logged in. \\
     \textbf{Use cases} & O4 \\
     \textbf{Complexity} & Simple \\

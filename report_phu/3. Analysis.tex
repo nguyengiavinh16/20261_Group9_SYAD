@@ -1,0 +1,1190 @@
+\section{Analysis}
+\subsection{General Use Cases Diagram}
+\begin{center}
+    \includegraphics[width=\textwidth]{report_images/UCDiagram.png}
+\end{center}
+\subsection{Use Case Details}
+\subsubsection{Customer}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C1}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C1: Browse Catalog \\
+\midrule
+Use Case Name & Browse Catalog \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & View the list of products offered by the shop \\
+\midrule
+Activation Event & Customer opens the shop homepage or selects ``Products'' \\
+\midrule
+Preconditions & None \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Opens the shop homepage or selects ``Products'' \\
+2 & System & Displays published products with image, name, price (VND), and stock status \\
+3 & Customer & Optionally selects filters by category or availability \\
+4.1 & System & If filters are applied and matching products exist, displays the filtered list \\
+4.2 & System & If filters are applied and no product matches, displays an empty-state message \\
+4.3 & System & If no filter is applied, keeps displaying the full product list \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The product list (or an empty-state message) is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C1 -- Browse Catalog}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C2}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C2: Search Products \\
+\midrule
+Use Case Name & Search Products \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & Find products by keyword \\
+\midrule
+Activation Event & Customer submits a keyword in the search bar \\
+\midrule
+Preconditions & None \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Enters a keyword and submits \\
+2 & System & Searches published product names, descriptions, and categories \\
+3.1 & System & If matches exist, displays the matching products \\
+3.2 & System & If no matches exist, displays a no-result message \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & Matching products (or a no-result message) are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C2 -- Search Products}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C3}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C3: View Product Details \\
+\midrule
+Use Case Name & View Product Details \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & View complete information about a product, including its reviews \\
+\midrule
+Activation Event & Customer selects a product \\
+\midrule
+Preconditions & The product exists and is published \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects a product \\
+2 & System & Displays description, images, price, available stock, production lead time, customization options, average rating, and published reviews \\
+3.1 & System & If the product is in stock, enables ``Add to Cart'' \\
+3.2 & System & If the product is out of stock, disables ``Add to Cart'' and displays ``Out of stock'' \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & Product details are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C3 -- View Product Details}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C4}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C4: Customize Product \\
+\midrule
+Use Case Name & Customize Product \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & Choose the customization options the owner offers for an existing product \\
+\midrule
+Activation Event & Customer selects customization options on the product details page (\texttt{/products/[id]}) before adding to cart \\
+\midrule
+Preconditions & The product has customization options defined and is in stock \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects or enters customization options (e.g.\ size, colour, engraved text, personalized note) \\
+2 & System & Validates the choices against allowed values, text length limits, and required-option rules \\
+3.1 & System & If valid, updates the displayed unit price with any option surcharges and attaches the choices to the product selection for adding to cart (changing options for an existing cart item requires removing and re-adding it) \\
+3.2 & System & If invalid (e.g.\ a required option is missing or input exceeds limits), displays a validation error and prompts the customer to correct it \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & Valid customization choices and updated unit pricing are attached to the product selection on the product page, or a validation error is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C4 -- Customize Product}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C5}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C5: Manage Cart \\
+\midrule
+Use Case Name & Manage Cart \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & Add, change, or remove items in the shopping cart \\
+\midrule
+Activation Event & Customer selects ``Add to Cart'' on a product page or opens the cart \\
+\midrule
+Preconditions & None. A guest's cart is tracked via the \texttt{hs\_guest\_cart} HttpOnly cookie (30-day expiry) mapped to \texttt{carts.session\_id} and merged into the customer's cart on login \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1.1 & Customer & Selects ``Add to Cart'' for a product (with any chosen customization options from C4) \\
+1.2 & Customer & Opens the cart and changes an item's quantity or removes an item \\
+2 & System & For add or quantity-change actions, checks the available stock for the product \\
+3.1 & System & If available stock is sufficient, adds the item (merging quantities if the same product and identical selected options are already in the cart) or updates its quantity \\
+3.2 & System & If available stock is insufficient, caps the quantity to available stock (or removes the item if available stock drops to 0 on quantity update) and displays a notice \\
+3.3 & System & For item removal, removes the item from the cart \\
+4 & System & Recalculates and displays the updated cart items and subtotal \\
+5 & Customer & Repeats cart actions as needed or proceeds to checkout (C6) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The cart reflects the customer's valid changes and updated subtotal \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C5 -- Manage Cart}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C6}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C6: Check Out \\
+\midrule
+Use Case Name & Check Out \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & Place an order for the items in the cart, with or without an account \\
+\midrule
+Activation Event & Customer selects ``Check Out'' in the cart \\
+\midrule
+Preconditions & The cart is not empty \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects ``Check Out'' \\
+2 & System & Displays the checkout form, item summary, applicable shipping fee (from A1), and total amount \\
+3 & Customer & Enters full name, Vietnamese phone number, email, street address, optional ward/commune, and province/city (no district field), or logs in (C10) to pre-fill saved shipping details \\
+4 & Customer & Selects an enabled payment method (bank transfer or cash on delivery) and submits the order \\
+5 & System & Validates customer shipping details and re-validates available stock for all cart items \\
+6.1 & System & If shipping details are invalid, displays validation errors and prompts the customer to correct them \\
+6.2 & System & If stock is insufficient during atomic SQL reservation, returns HTTP 409 Conflict, informs the customer, and returns to the cart \\
+6.3 & System & If valid and stock is sufficient, creates the order with status ``Pending Confirmation'', atomically reserves stock, generates an order code (\texttt{HM-YYMMDD-XXXX}), clears the cart, starts C7, sends an order confirmation email (N1), and redirects to \texttt{/order-placed/[code]} \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order is created with status ``Pending Confirmation'', its stock is reserved, and the cart is cleared; otherwise, no order is created and the customer is notified \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C6 -- Check Out}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C7}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C7: Pay for Order \\
+\midrule
+Use Case Name & Pay for Order \\
+\midrule
+Actor & Customer, Payment Provider \\
+\midrule
+Usage & Provide the Customer with the means to pay for an order through the payment integration layer \\
+\midrule
+Activation Event & An order is created at checkout (C6) \\
+\midrule
+Preconditions & The order exists with status ``Pending Confirmation'' and a payment method is selected \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & System & Requests payment processing or instructions from the PaymentProvider interface \\
+2.1 & Payment Provider & For bank transfer (\texttt{ManualPaymentProvider}), returns the shop's bank details, \texttt{payment\_deadline}, and \texttt{transfer\_reference} (\texttt{TT-\{order\_code\}}); sets payment status to ``Awaiting Payment'' \\
+2.2 & Payment Provider & For cash on delivery (COD), sets payment status to ``Pay on Delivery'' \\
+2.3 & Payment Provider & Future extension hook on \texttt{PaymentProvider}: gateway redirection and callback verification are not implemented in the current prototype \\
+3.1 & System & For bank transfer or COD, displays the payment instructions or COD confirmation to the customer \\
+3.2 & System & For gateway integration, records the payment status (``Paid'' if successful, or ``Awaiting Payment'' with a retry prompt if failed) and displays the result \\
+4 & Customer & For bank transfer, makes the transfer outside the system within the time limit; for COD, prepares to pay upon delivery \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The payment status is ``Awaiting Payment'' (bank transfer or failed gateway), ``Pay on Delivery'' (COD), or ``Paid'' (successful gateway) \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C7 -- Pay for Order}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C8}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C8: Track Order \\
+\midrule
+Use Case Name & Track Order \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & Check the status of an order \\
+\midrule
+Activation Event & Customer selects ``Track Order'' \\
+\midrule
+Preconditions & None \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects ``Track Order'' \\
+2 & System & Prompts for the order code and email address on \texttt{/track-order} (logged-in customers can alternatively browse their order list in My Orders, C12) \\
+3 & Customer & Enters the order code and email (matched case-insensitively) and submits \\
+4 & System & Searches for the matching order \\
+5.1 & System & If a matching order is found, displays order status, payment status, tracking code (if shipped), and estimated dates \\
+5.2 & System & Otherwise, displays a generic ``Order not found'' message \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The matching order status is displayed, or an ``Order not found'' message is shown \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C8 -- Track Order}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C9}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C9: Register Account \\
+\midrule
+Use Case Name & Register Account \\
+\midrule
+Actor & Customer \\
+\midrule
+Usage & Create a customer account \\
+\midrule
+Activation Event & Customer selects ``Register'' \\
+\midrule
+Preconditions & None \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects ``Register'' \\
+2 & System & Presents the registration form \\
+3 & Customer & Enters full name, email, password (min 6 chars), confirm password, and checks the privacy notice consent box (Decree 13/2023/ND-CP; no phone field) \\
+4 & System & Validates input format, password requirements, and email uniqueness \\
+5.1 & System & If input is invalid, displays validation errors and keeps the form open \\
+5.2 & System & If the email is already registered, informs the customer and suggests logging in \\
+5.3 & System & If valid, hashes the password with Argon2, creates an immediately usable \texttt{User(role="customer")} and empty \texttt{Customer} profile (no email verification), and redirects to \texttt{/login?registered=1} \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & A new customer account is created and ready for login, or an error message is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C9 -- Register Account}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C10}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C10: Log In \\
+\midrule
+Use Case Name & Log In \\
+\midrule
+Actor & User (Customer, Shop Owner / System Administrator) \\
+\midrule
+Usage & Authenticate a registered user to access role-specific functions \\
+\midrule
+Activation Event & Customer selects ``Log In'' on the storefront, or Shop Owner / Administrator navigates to the separate secure admin login page \\
+\midrule
+Preconditions & The user has a registered account \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & User & Opens \texttt{/login} (Customer, \texttt{portal\_type="storefront"}) or \texttt{/admin/login} (Shop Owner / Administrator, \texttt{portal\_type="admin"}) \\
+2 & System & Presents the corresponding login form \\
+3 & User & Enters email and password and submits \\
+4 & System & Validates credentials and role authorization for the login portal \\
+5.1 & System & If valid, issues a signed HttpOnly cookie (\texttt{hs\_session}, 7-day expiry), merges any guest cart for customers, and redirects to \texttt{/} or \texttt{/admin/dashboard} \\
+5.2 & System & If credentials are invalid or the account is not authorized for the login portal, displays a generic authentication error \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The user is authenticated and redirected to the appropriate page, or an error message is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C10 -- Log In}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C11}{}
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C11: Reset Password \\
+\midrule
+Use Case Name & Reset Password \\
+\midrule
+Actor & User, Email System \\
+\midrule
+Usage & Let a user set a new password when they cannot log in \\
+\midrule
+Activation Event & User selects ``Forgot Password'' on the login page \\
+\midrule
+Preconditions & The user has a registered account and access to its email \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & User & Selects ``Forgot Password'' \\
+2 & System & Prompts for the registered email address \\
+3 & User & Enters the email address and submits \\
+4 & System & Verifies whether the email belongs to a registered account \\
+5.1 & System & If registered, generates a SHA-256-hashed reset token (30-minute expiry) and dispatches the reset email via N1 \\
+5.2 & System & If not registered, displays a generic confirmation message without sending an email (to prevent account enumeration) \\
+6 & Email System & Delivers the reset email to the user \\
+7 & User & Opens the reset link \\
+8 & System & Validates whether the reset link is unused and not expired \\
+9.1 & System & If the link is invalid or expired, informs the user and prompts them to request a new one \\
+9.2 & System & If the link is valid, displays the new password and confirmation form \\
+10 & User & Enters and confirms the new password and submits \\
+11 & System & Validates password rules and confirms both entries match \\
+12.1 & System & If valid, hashes and updates the password, invalidates the reset link, and redirects to the login page \\
+12.2 & System & If invalid or passwords do not match, displays an error and keeps the form open \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The password is updated and the reset link is invalidated, or an error/expiration message is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C11 -- Reset Password}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C12}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C12: View Order History \\
+\midrule
+Use Case Name & View Order History \\
+\midrule
+Actor & Registered Customer \\
+\midrule
+Usage & Review past and current orders \\
+\midrule
+Activation Event & Customer selects ``My Orders'' \\
+\midrule
+Preconditions & The customer is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects ``My Orders'' \\
+2 & System & Lists the customer's orders with code, date, total, and status (or displays an empty-state message if none exist) \\
+3 & Customer & Selects an order \\
+4 & System & Displays the order details \\
+5 & Customer & Optionally selects ``Write a Review'' for a product in a completed order (C13) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order history and selected order details are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C12 -- View Order History}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{C13}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & C13: Write Product Review \\
+\midrule
+Use Case Name & Write Product Review \\
+\midrule
+Actor & Registered Customer \\
+\midrule
+Usage & Rate and comment on a purchased product \\
+\midrule
+Activation Event & Registered customer selects ``Write a Review'' for a product in a completed order \\
+\midrule
+Preconditions & The customer is logged in, the order containing the product has status ``Completed'', and the customer accessed it through order history (C12) \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Customer & Selects ``Write a Review'' for a purchased product \\
+2 & System & Checks whether the customer already reviewed this product for this order \\
+3.1 & System & If a review exists, displays the review form pre-filled with the existing review for editing \\
+3.2 & System & Otherwise, displays a blank review form \\
+4 & Customer & Enters a rating (1--5) and comment, then submits \\
+5 & System & Validates the rating and comment \\
+6.1 & System & If valid, saves the review as ``Pending'' or ``Published'' depending on the moderation setting (A1) \\
+6.2 & System & If invalid, displays validation errors and keeps the form open \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The review is stored (and shown on the product page once published), or validation errors are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case C13 -- Write Product Review}
+\end{table}
+
+\subsubsection{Shop Owner}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O1}{}
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O1: Manage Products \\
+\midrule
+Use Case Name & Manage Products \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Create, edit, hide, unhide (publish), or delete products in the catalog, including production lead time \\
+\midrule
+Activation Event & Owner selects ``Products'' in the dashboard \\
+\midrule
+Preconditions & The owner is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the product management section \\
+2 & System & Displays the list of all products (published and hidden) \\
+3 & Owner & Chooses to create, edit, hide, unhide, or delete a product \\
+4.1 & Owner & For create, enters required name, category, base price (VND), lead time (days), initial stock, optional description/images (\texttt{.png/.jpg/.jpeg/.webp} $\le$ 5\,MB verified by Pillow), and initial publish flag \\
+4.2 & Owner & For edit, updates name, description, images, price, category, or production lead time (stock changes are handled in O3) \\
+4.3 & Owner & For hide, unhide, or delete, confirms the action \\
+5 & System & Validates input (for create/edit) or checks existing orders (for delete) \\
+6.1 & System & If create/edit input is invalid, displays validation errors and does not save \\
+6.2 & System & If create/edit input is valid, saves the product (and records initial stock in stock history for new products) \\
+6.3 & System & For hide or unhide, updates the product's visibility status \\
+6.4 & System & For delete, hides the product instead if it has existing orders (to preserve order history); otherwise, permanently deletes it \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The catalog is updated according to the valid action, or validation errors are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O1 -- Manage Products}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O2}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O2: Define Customization Options \\
+\midrule
+Use Case Name & Define Customization Options \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Specify which customization options customers may choose for an existing product \\
+\midrule
+Activation Event & Owner selects ``Customization'' on a product's edit page \\
+\midrule
+Preconditions & The owner is logged in and the product exists \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the customization settings of a product \\
+2 & System & Displays the current options \\
+3 & Owner & Adds, edits, or removes options, specifying type (choice or text), allowed values or max length, optional surcharge, and whether the option is required \\
+4 & System & Validates the option definitions \\
+5.1 & System & If valid, saves the options \\
+5.2 & System & If invalid (e.g.\ negative surcharge or empty choice list), displays validation errors and keeps the previous options \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The updated options appear on the product page for customers, or validation errors are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O2 -- Define Customization Options}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O3}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O3: Manage Stock \\
+\midrule
+Use Case Name & Manage Stock \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Maintain the stock quantity of each product \\
+\midrule
+Activation Event & Owner selects ``Stock'' in the dashboard or on a product \\
+\midrule
+Preconditions & The owner is logged in and the product exists \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the stock section and selects a product \\
+2 & System & Displays current stock, reserved quantity, available stock, and stock history \\
+3 & Owner & Sets the new physical stock quantity and enters an optional reason (defaults to ``Restock'' when left blank) \\
+4 & System & Validates that the new stock quantity is non-negative and not less than the currently reserved quantity \\
+5.1 & System & If invalid, displays an error and keeps the previous stock quantity \\
+5.2 & System & If valid, saves the new stock quantity and records the change in stock history \\
+6 & System & Updates stock status flags based on available stock (stock minus reserved quantity): marks as ``Out of Stock'' if zero (or clears the flag if $> 0$), and highlights as low-stock on the dashboard if below the owner's threshold (or clears the alert if at or above the threshold) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The stock quantity, stock history, and availability alerts are updated, or an error is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O3 -- Manage Stock}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O4}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O4: View and Filter Orders \\
+\midrule
+Use Case Name & View and Filter Orders \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & View incoming orders and their details \\
+\midrule
+Activation Event & Owner selects ``Orders'' in the dashboard \\
+\midrule
+Preconditions & The owner is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the order list \\
+2 & System & Displays orders with code, date, total, order status, and payment status \\
+3 & Owner & Optionally filters by order status, payment status, or date (backend accepts \texttt{date\_from}/\texttt{date\_to}; UI provides a single Order Date picker sent as both bounds) \\
+4.1 & System & If filters are applied and matches exist, displays the filtered order list \\
+4.2 & System & If filters are applied and no orders match, displays an empty-state message \\
+5 & Owner & Selects an order from the displayed list \\
+6 & System & Displays the items, customization choices, customer details, payment, and shipping information \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order list (filtered or unfiltered) and selected order details are displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O4 -- View and Filter Orders}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O5}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O5: Confirm or Reject Order \\
+\midrule
+Use Case Name & Confirm or Reject Order \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Accept or decline a newly placed order \\
+\midrule
+Activation Event & Owner selects ``Confirm'' or ``Reject'' on an order \\
+\midrule
+Preconditions & The owner is logged in and the order has status ``Pending Confirmation'' \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the order and reviews it \\
+2.1 & Owner & Selects ``Confirm'' \\
+2.2 & Owner & Selects ``Reject'' and enters a reason \\
+3.1 & System & For confirmation, sets the order status to ``Confirmed'' \\
+3.2 & System & For rejection, sets the order status to ``Rejected'', sets payment status to ``Cancelled'', and releases the reserved stock \\
+4 & System & Sends a notification to the customer (N1) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order is ``Confirmed'', or ``Rejected'' with payment ``Cancelled'' and reserved stock released \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O5 -- Confirm or Reject Order}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O6}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O6: Confirm Payment Status \\
+\midrule
+Use Case Name & Confirm Payment Status \\
+\midrule
+Actor & Shop Owner, Payment Provider \\
+\midrule
+Usage & Record that payment for an order has been received, or cancel an overdue unpaid bank-transfer order \\
+\midrule
+Activation Event & Owner selects ``Mark as Paid'' on an order, or selects ``Cancel Order'' on an overdue unpaid order \\
+\midrule
+Preconditions & The owner is logged in; the order is active (not ``Rejected'', ``Cancelled'', or ``Completed'') and has payment status ``Awaiting Payment'' (bank transfer) or ``Pay on Delivery'' (COD) \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Checks the shop's bank account for the transfer (or verifies cash received for a shipped COD order) \\
+2.1 & Owner & Selects ``Mark as Paid'' \\
+2.2 & Owner & For an unshipped bank-transfer order still in ``Awaiting Payment'' (status ``Pending Confirmation'', ``Confirmed'', or ``In Preparation''), manually selects ``Cancel Unpaid Order'' (no automatic deadline check/timer is enforced in the prototype) \\
+3.1 & System & Records payment status as ``Paid'' with \texttt{paid\_at} timestamp through \texttt{PaymentProvider} (no email notification is sent on manual payment confirmation) \\
+3.2 & System & For cancellation, sets the order status to ``Cancelled'', sets payment status to ``Cancelled'', releases the reserved stock, and sends a cancellation notification to the customer (N1) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The payment status is updated to ``Paid'', or the unpaid order is ``Cancelled'', its stock is released, and the customer is notified \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O6 -- Confirm Payment Status}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O7}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O7: Update Order Preparation Status \\
+\midrule
+Use Case Name & Update Order Preparation Status \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Indicate that the owner has started making the order \\
+\midrule
+Activation Event & Owner selects ``Start Preparation'' on an order \\
+\midrule
+Preconditions & The owner is logged in; the order has status ``Confirmed'', and payment status is ``Paid'' (for bank transfer) or ``Pay on Delivery'' (for COD) \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the order and selects ``Start Preparation'' \\
+2 & System & Sets the order status to ``In Preparation'' \\
+3 & System & Sends a notification with the estimated production lead time to the customer (N1) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order has status ``In Preparation'' \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O7 -- Update Order Preparation Status}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O8}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O8: Ship Order \\
+\midrule
+Use Case Name & Ship Order \\
+\midrule
+Actor & Shop Owner, Shipping Provider \\
+\midrule
+Usage & Record the shipment of a finished order through the shipping integration layer \\
+\midrule
+Activation Event & Owner selects ``Ship Order'' on an order \\
+\midrule
+Preconditions & The owner is logged in; the order has status ``In Preparation'', and payment status is ``Paid'' (unless it is a COD order) \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the order and selects ``Ship Order'' \\
+2.1 & Owner & Enters the carrier and tracking code (prototype, manual implementation) \\
+2.2 & Shipping Provider & If \texttt{shipping\_provider} is configured to \texttt{ghn\_api} or \texttt{ghtk\_api} (\texttt{CarrierApiStubProvider} stub in prototype), creates the shipment and returns carrier and tracking code \\
+3 & System & Records the shipment data, deducts the shipped quantity from both actual stock and reserved stock (recording the change in stock history), and sets the order status to ``Shipped'' \\
+4 & System & Sends a notification with the tracking code to the customer (N1) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order has status ``Shipped'', carries its tracking code, and actual/reserved stock quantities are deducted \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O8 -- Ship Order}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O9}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O9: Complete Order \\
+\midrule
+Use Case Name & Complete Order \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Close an order after the customer has received it \\
+\midrule
+Activation Event & Owner selects ``Mark as Completed'' on an order \\
+\midrule
+Preconditions & The owner is logged in and the order has status ``Shipped'' \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Confirms that the customer received the order and selects ``Mark as Completed'' \\
+2 & System & Sets the order status to ``Completed''; for COD orders not yet marked ``Paid'' (in O6), sets the payment status to ``Paid'' with a timestamp \\
+3 & System & Enables the review option for the order (for registered customers) \\
+4 & System & Sends a completion notification to the customer (N1) \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The order is ``Completed'', payment is ``Paid'', and a registered customer can review the purchased products \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O9 -- Complete Order}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O10}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O10: Moderate and Respond to Reviews \\
+\midrule
+Use Case Name & Moderate and Respond to Reviews \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Control which reviews are shown and reply to customers \\
+\midrule
+Activation Event & Owner selects ``Reviews'' in the dashboard \\
+\midrule
+Preconditions & The owner is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the review list and optionally filters by status (``Pending'', ``Published'', or ``Hidden'') \\
+2.1 & System & If reviews exist, displays them with product, rating, comment, and status \\
+2.2 & System & If no reviews exist, displays an empty-state message \\
+3 & Owner & Selects a review and chooses to approve, hide, or reply \\
+4 & System & Saves the decision or reply and updates the product page accordingly \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & Review visibility and replies are updated, or an empty-state message is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O10 -- Moderate and Respond to Reviews}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{O11}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & O11: View Sales Report \\
+\midrule
+Use Case Name & View Sales Report \\
+\midrule
+Actor & Shop Owner \\
+\midrule
+Usage & Review a summary of the shop's sales and stock \\
+\midrule
+Activation Event & Owner selects ``Reports'' in the dashboard \\
+\midrule
+Preconditions & The owner is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Owner & Opens the reports section and selects a reporting period \\
+2 & System & Calculates valid orders by \texttt{created\_at} (excluding ``Rejected'' and ``Cancelled''), revenue and top-5 best-selling products (grouped by \texttt{product\_name}) from ``Completed'' orders by \texttt{completed\_at}, total current ``Pending Confirmation'' orders, and products with \texttt{available\_stock < low\_stock\_threshold} (default period: last 30 days) \\
+3.1 & System & If valid orders exist in the period, displays the full sales metrics and current low-stock products \\
+3.2 & System & If no valid orders exist in the period, displays zero values for order/sales metrics while still displaying current low-stock products \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The sales and stock report is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case O11 -- View Sales Report}
+\end{table}
+
+\subsubsection{System Administrator}
+
+\begin{table}[H]
+\phantomsection\hypertarget{A1}{}
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & A1: Manage Shop Settings \\
+\midrule
+Use Case Name & Manage Shop Settings \\
+\midrule
+Actor & System Administrator \\
+\midrule
+Usage & Maintain the shop's payment, shipping and general settings \\
+\midrule
+Activation Event & Administrator selects ``Shop Settings'' \\
+\midrule
+Preconditions & The administrator is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Administrator & Opens the shop settings \\
+2 & System & Displays the current payment, shipping and general settings \\
+3 & Administrator & Edits shop info (name, address, phone, email), payment settings (\texttt{manual} provider, bank transfer/COD toggles, bank details, time limit hours), shipping settings (\texttt{manual}/\texttt{ghn\_api}/\texttt{ghtk\_api}, flat shipping fee), low-stock threshold, review moderation mode, and privacy/return policies, then selects ``Save Shop Settings'' \\
+4 & System & Validates the settings \\
+5.1 & System & If valid, saves the settings \\
+5.2 & System & If invalid (e.g.\ no payment method enabled, bank transfer enabled without bank details, a negative shipping fee, or a required field left empty), keeps the previous settings and displays the error \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & If valid, the new settings are applied to checkout (C6, C7), unpaid orders (O6), shipments (O8), stock alerts (O3), new reviews (C13), and the storefront; otherwise, previous settings are retained and an error is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case A1 -- Manage Shop Settings}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{A2}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & A2: Configure Notifications \\
+\midrule
+Use Case Name & Configure Notifications \\
+\midrule
+Actor & System Administrator, Email System \\
+\midrule
+Usage & Set up the email service used to send order and account notifications \\
+\midrule
+Activation Event & Administrator selects ``Notifications'' in the settings \\
+\midrule
+Preconditions & The administrator is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Administrator & Opens the notification settings \\
+2 & System & Displays the current email provider and sender address \\
+3 & Administrator & Selects the email provider (\texttt{console}, \texttt{gmail\_smtp}, or \texttt{sendgrid}), enters credentials (required, stored Fernet-encrypted and never shown back), sender name, and sender email, then selects ``Save \& Send Test Email'' \\
+4 & System & Sends a test email to the administrator's address through the selected provider \\
+5 & Email System & Accepts or rejects the test email \\
+6.1 & System & If the email is accepted, saves the settings and informs the administrator that a test email was sent \\
+6.2 & System & If the email is rejected or the provider cannot be reached, keeps the previous settings and displays the error \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & If the test email is accepted, subsequent notifications (N1) are sent through the configured email service; otherwise, previous settings are retained and an error is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case A2 -- Configure Notifications}
+\end{table}
+
+\begin{table}[H]
+\phantomsection\hypertarget{A3}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & A3: Manage Owner Account \\
+\midrule
+Use Case Name & Manage Owner Account \\
+\midrule
+Actor & System Administrator \\
+\midrule
+Usage & Update the shop owner's profile and optionally change the account password \\
+\midrule
+Activation Event & Administrator selects ``Owner Account'' \\
+\midrule
+Preconditions & The administrator is logged in \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & Administrator & Opens the owner account page \\
+2 & System & Displays the owner's profile (name, email, phone number) and an optional password-change section \\
+3 & Administrator & Edits the name, email, or phone number, and optionally enters the current password, new password, and confirmation, then selects ``Save'' \\
+4 & System & Validates the profile input and, if password fields are filled, verifies the current password, password rules, and confirmation match \\
+5.1 & System & If valid, saves profile changes via \texttt{PUT /api/admin/account/profile} and (when password fields are filled) updates the Argon2 password hash via \texttt{PUT /api/admin/account/password} \\
+5.2 & System & If invalid (e.g.\ a required field is empty, an invalid email or phone number, email already used, incorrect current password, or mismatched new passwords), keeps the previous data and displays the error \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The owner's profile (and password, if changed) is updated if valid; otherwise, previous data is retained and an error is displayed \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case A3 -- Manage Owner Account}
+\end{table}
+
+\subsubsection{External System}
+
+\begin{table}[H]
+\phantomsection\hypertarget{N1}{}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X@{}}
+\toprule
+Use Case Code & N1: Send Notification \\
+\midrule
+Use Case Name & Send Notification \\
+\midrule
+Actor & Email System \\
+\midrule
+Usage & Email customers about order events and account actions through the notification integration layer \\
+\midrule
+Activation Event & An order is placed, confirmed, rejected, cancelled, in preparation, shipped, completed, or an account email (password reset) is required \\
+\midrule
+Preconditions & A notification provider is configured and the recipient's email address is available \\
+\midrule
+Main Event Flow & 
+\begin{tabular}{@{}r l p{0.5\textwidth}@{}}
+\toprule
+Index & Done by & Action \\
+\midrule
+1 & System & Builds the message from the matching template \\
+2 & System & Sends the message through the NotificationProvider interface \\
+3.1 & Email System & Accepts and delivers the email to the recipient \\
+3.2 & System & If sending fails, logs the error in \texttt{notification\_logs} with status ``Retrying'' (manual retry via \texttt{POST /api/admin/notifications/retry} up to \texttt{MAX\_RETRY\_ATTEMPTS = 3}, then ``Failed'') without blocking the order flow; no background scheduler runs automatically \\
+\bottomrule
+\end{tabular} \\
+\midrule
+Postconditions & The email is delivered, or the failure is logged for bounded retry \\
+\bottomrule
+\end{tabularx}
+\caption{Use Case N1 -- Send Notification}
+\end{table}
+
+\subsection{Activity Diagram}
+
+\subsubsection{Customer}
+
+\UseCaseDiagram{C1}{Browse Catalog}{1}{C1.png}
+\UseCaseDiagram{C2}{Search Products}{1}{C2.png}
+\UseCaseDiagram{C3}{View Product Details}{1}{C3.png}
+\UseCaseDiagram{C4}{Customize Product}{1}{C4.png}
+\UseCaseDiagram{C5}{Manage Cart}{1}{C5.png}
+\UseCaseDiagram{C6}{Check Out}{1}{C6.png}
+\begin{landscape}
+\par\noindent\begin{minipage}{\linewidth}
+    \raggedright\hyperlink{C7}{\textbf{C7: Pay for Order}}\par\vspace{0.3em}
+    \centering
+    \hyperlink{C7}{%
+        \includegraphics[width=0.95\linewidth,height=0.82\textheight,keepaspectratio]{report_images/C7.png}%
+    }
+\end{minipage}
+\end{landscape}
+\UseCaseDiagram{C8}{Track Order}{1}{C8.png}
+\UseCaseDiagram{C9}{Register Account}{1}{C9.png}
+\UseCaseDiagram{C10}{Log In}{1}{C10.jpg}
+\UseCaseDiagram{C11}{Reset Password}{1}{C11.png}
+\UseCaseDiagram{C12}{View Order History}{1}{C12.jpg}
+\UseCaseDiagram{C13}{Write Product Review}{1}{C13.png}
+
+\subsubsection{Shop Owner}
+
+\begin{landscape}
+\par\noindent\begin{minipage}{\linewidth}
+    \raggedright\hyperlink{O1}{\textbf{O1: Manage Products}}\par\vspace{0.3em}
+    \centering
+    \hyperlink{O1}{%
+        \includegraphics[width=0.95\linewidth,height=0.82\textheight,keepaspectratio]{report_images/O1.png}%
+    }
+\end{minipage}
+\end{landscape}
+\UseCaseDiagram{O2}{Define Customization Options}{1}{O2.png}
+\UseCaseDiagram{O3}{Manage Stock}{1}{O3.png}
+\UseCaseDiagram{O4}{View and Filter Orders}{1}{O4.png}
+\UseCaseDiagram{O5}{Confirm or Reject Order}{1}{O5.png}
+\UseCaseDiagram{O6}{Confirm Payment Status}{1}{O6.png}
+\UseCaseDiagram{O7}{Update Order Preparation Status}{1}{O7.png}
+\UseCaseDiagram{O8}{Ship Order}{1}{O8.png}
+\UseCaseDiagram{O9}{Complete Order}{1}{O9.png}
+\UseCaseDiagram{O10}{Moderate and Respond to Reviews}{0.8}{O10.png}
+\UseCaseDiagram{O11}{View Sales Report}{0.8}{O11.png}
+
+\subsubsection{System Administrator}
+
+\UseCaseDiagram{A1}{Manage Shop Settings}{1}{A1.png}
+\UseCaseDiagram{A2}{Configure Notifications}{1}{A2.png}
+\UseCaseDiagram{A3}{Manage Owner Account}{1}{A3.png}
+
+\subsubsection{External System}
+
+\UseCaseDiagram{N1}{Send Notification}{0.6}{N1.png}
+
+
+\subsection{Sequence Diagram}
+
+\subsubsection{Customer}
+
+\UseCaseDiagram{C1}{Browse Catalog}{1}{C1S.png}
+\UseCaseDiagram{C2}{Search Products}{1}{C2S.png}
+\UseCaseDiagram{C3}{View Product Details}{1}{C3S.png}
+\UseCaseDiagram{C4}{Customize Product}{1}{C4S.png}
+\UseCaseDiagram{C5}{Manage Cart}{1}{C5S.png}
+\UseCaseDiagram{C6}{Check Out}{1}{C6S.png}
+\UseCaseDiagram{C7}{Pay for Order}{1}{C7S.png}
+\UseCaseDiagram{C8}{Track Order}{0.5}{C8S.png}
+\UseCaseDiagram{C9}{Register Account}{1}{C9S.png}
+\UseCaseDiagram{C10}{Log In}{0.8}{C10S.png}
+\UseCaseDiagram{C11}{Reset Password}{1}{C11S.png}
+\UseCaseDiagram{C12}{View Order History}{1}{C12S.png}
+\UseCaseDiagram{C13}{Write Product Review}{1}{C13S.png}
+
+\subsubsection{Shop Owner}
+
+\UseCaseDiagram{O1}{Manage Products}{1}{O1S.png}
+\UseCaseDiagram{O2}{Define Customization Options}{1}{O2S.png}
+\UseCaseDiagram{O3}{Manage Stock}{1}{O3S.png}
+\UseCaseDiagram{O4}{View and Filter Orders}{0.8}{O4S.png}
+\UseCaseDiagram{O5}{Confirm or Reject Order}{1}{O5S.png}
+\UseCaseDiagram{O6}{Confirm Payment Status}{1}{O6S.png}
+\UseCaseDiagram{O7}{Update Order Preparation Status}{1}{O7S.png}
+\UseCaseDiagram{O8}{Ship Order}{1}{O8S.png}
+\UseCaseDiagram{O9}{Complete Order}{1}{O9S.png}
+\UseCaseDiagram{O10}{Moderate and Respond to Reviews}{1}{O10S.jpg}
+\UseCaseDiagram{O11}{View Sales Report}{1}{O11S.jpg}
+
+\subsubsection{System Administrator}
+
+\UseCaseDiagram{A1}{Manage Shop Settings}{0.9}{A1S.png}
+\UseCaseDiagram{A2}{Configure Notifications}{1}{A2S.png}
+\UseCaseDiagram{A3}{Manage Owner Account}{0.9}{A3S.png}
+
+\subsubsection{External System}
+
+\UseCaseDiagram{N1}{Send Notification}{0.8}{N1S.png}
+
+
+%\subsection{Non-functional Requirements}

@@ -22,15 +22,19 @@
 \usepackage{parskip}
 \usepackage{enumitem}
 \usepackage{multirow}
+\usepackage{pdflscape}
 \usepackage{hyperref}
 
+\newcommand{\brk}{\allowbreak{}}
+
 \newcommand{\UseCaseDiagram}[4]{%
-    \noindent\hyperlink{#1}{\textbf{#1: #2}}
-    \begin{center}
+    \par\noindent\begin{minipage}{\textwidth}
+        \raggedright\hyperlink{#1}{\textbf{#1: #2}}\par\vspace{0.3em}
+        \centering
         \hyperlink{#1}{%
-            \includegraphics[width=#3\textwidth]{report_images/#4}%
+            \includegraphics[width=#3\textwidth,height=0.78\textheight,keepaspectratio]{report_images/#4}%
         }
-    \end{center}
+    \end{minipage}\par\vspace{0.8em}
 }
 
 \setcounter{secnumdepth}{4}   % đánh số tới \paragraph (1.1.1.1)
