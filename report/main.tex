@@ -23,17 +23,26 @@
 \usepackage{enumitem}
 \usepackage{multirow}
 \usepackage{pdflscape}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \newcommand{\brk}{\allowbreak{}}
 
-\newcommand{\UseCaseDiagram}[4]{%
-    \par\noindent\begin{minipage}{\textwidth}
-        \raggedright\hyperlink{#1}{\textbf{#1: #2}}\par\vspace{0.3em}
+\definecolor{uclinkcolor}{HTML}{1A5FB4}
+\definecolor{uclinksep}{HTML}{666666}
+
+\newcommand{\UseCaseLinks}[1]{%
+    {\normalfont\small\textcolor{uclinksep}{(}\hyperlink{#1-act}{\textcolor{uclinkcolor}{activity}}\textcolor{uclinksep}{, }\hyperlink{#1-seq}{\textcolor{uclinkcolor}{sequence}}\textcolor{uclinksep}{)}}%
+}
+
+\newcommand{\UseCaseDiagram}[5][]{%
+    \par\noindent\begin{minipage}{\textwidth}%
+        \raggedright%
+        \if\relax\detokenize{#1}\relax\else\raisebox{1.2\baselineskip}[0pt][0pt]{\hypertarget{#2-#1}{}}\fi%
+        \hyperlink{#2}{\textbf{#2: #3}}\par\vspace{0.3em}%
         \centering
-        \hyperlink{#1}{%
-            \includegraphics[width=#3\textwidth,height=0.78\textheight,keepaspectratio]{report_images/#4}%
-        }
+        \hyperlink{#2}{%
+            \includegraphics[width=#4\textwidth,height=0.78\textheight,keepaspectratio]{report_images/#5}%
+        }%
     \end{minipage}\par\vspace{0.8em}
 }
 
