@@ -42,7 +42,7 @@
 		<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5">
 			<a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-brand-900">
 				<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm text-white">MN</span>
-				<span>{$shopInfo?.shop_name ?? 'Mộc Nhiên Handmade'}</span>
+				<span>{$shopInfo?.shop_name ?? 'Moc Nhien Handmade'}</span>
 			</a>
 
 			<nav class="flex flex-wrap items-center gap-4 text-sm font-medium text-stone-700">
@@ -69,7 +69,7 @@
 	<footer class="border-t border-stone-200 bg-white">
 		<div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 py-6 text-xs text-stone-500 sm:flex-row sm:items-center">
 			<div>
-				<p class="font-semibold text-stone-700">{$shopInfo?.shop_name ?? 'Mộc Nhiên Handmade'}</p>
+				<p class="font-semibold text-stone-700">{$shopInfo?.shop_name ?? 'Moc Nhien Handmade'}</p>
 				<p>{$shopInfo?.shop_address ?? ''} • {$shopInfo?.shop_phone ?? ''} • {$shopInfo?.shop_email ?? ''}</p>
 			</div>
 			<div class="flex flex-wrap items-center gap-4">

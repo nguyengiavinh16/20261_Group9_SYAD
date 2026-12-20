@@ -114,7 +114,7 @@ def test_full_order_lifecycle_stock_reservation_and_reviews(client: TestClient):
     # Product 4 (Soy Candle) has stock=3. Add qty=5 -> capped at 3 with notice.
     add_res = client.post(
         "/api/cart/items",
-        json={"product_id": 4, "quantity": 5, "selected_options": [{"option_id": 7, "value": "Sả chanh & Tuyết tùng"}]},
+        json={"product_id": 4, "quantity": 5, "selected_options": [{"option_id": 7, "value": "Lemongrass & Cedarwood"}]},
     )
     assert add_res.status_code == 200
     assert add_res.json()["cart"]["items"][0]["quantity"] == 3
@@ -124,10 +124,10 @@ def test_full_order_lifecycle_stock_reservation_and_reviews(client: TestClient):
     place_res = client.post(
         "/api/orders",
         json={
-            "recipient_name": "Trần Minh Anh",
+            "recipient_name": "Tran Minh Anh",
             "phone": "0987654321",
             "email": "customer@example.com",
-            "shipping_address": "28 Nguyễn Chí Thanh, Hà Nội",
+            "shipping_address": "28 Nguyen Chi Thanh St., Hanoi",
             "payment_method": "bank_transfer",
         },
     )
@@ -177,7 +177,7 @@ def test_full_order_lifecycle_stock_reservation_and_reviews(client: TestClient):
     # Customer submits review (Issue #7 getReviewFormData + submitOrEditReview)
     _login_customer(client)
     assert client.get(f"/api/reviews/form/{order_item_id}").status_code == 200
-    rev_res = client.post(f"/api/reviews/{order_item_id}", json={"rating": 5, "comment": "Rất thơm và đẹp!"})
+    rev_res = client.post(f"/api/reviews/{order_item_id}", json={"rating": 5, "comment": "Smells wonderful and looks great!"})
     assert rev_res.status_code == 200
     review_id = rev_res.json()["review"]["review_id"]
     assert rev_res.json()["review"]["status"] == "Pending"
@@ -186,7 +186,7 @@ def test_full_order_lifecycle_stock_reservation_and_reviews(client: TestClient):
     _login_owner(client)
     assert client.get(f"/api/admin/reviews/{review_id}").status_code == 200
     assert client.post(f"/api/admin/reviews/{review_id}/moderate", json={"action": "approve"}).status_code == 200
-    reply_res = client.post(f"/api/admin/reviews/{review_id}/reply", json={"reply_text": "Cảm ơn bạn đã ủng hộ shop!"})
+    reply_res = client.post(f"/api/admin/reviews/{review_id}/reply", json={"reply_text": "Thank you for supporting our shop!"})
     assert reply_res.status_code == 200
     assert reply_res.json()["review"]["status"] == "Published"
 
@@ -246,7 +246,7 @@ def test_settings_and_image_upload_and_owner_account(client: TestClient):
         json={
             "provider": "console",
             "credentials": "valid-api-key-123",
-            "sender_name": "Mộc Nhiên Store",
+            "sender_name": "Moc Nhien Store",
             "sender_email": "shop@mocnhien.vn",
         },
     )
@@ -257,7 +257,7 @@ def test_settings_and_image_upload_and_owner_account(client: TestClient):
     assert (
         client.put(
             "/api/admin/account/profile",
-            json={"full_name": "Nguyễn Mộc Nhiên", "email": "owner@mocnhien.vn", "phone": "0912345679"},
+            json={"full_name": "Nguyen Moc Nhien", "email": "owner@mocnhien.vn", "phone": "0912345679"},
         ).status_code
         == 200
     )

@@ -38,12 +38,12 @@
     \par\noindent\begin{minipage}{\textwidth}%
         \raggedright%
         \if\relax\detokenize{#1}\relax\else\raisebox{1.2\baselineskip}[0pt][0pt]{\hypertarget{#2-#1}{}}\fi%
-        \hyperlink{#2}{\textbf{#2: #3}}\par\vspace{0.3em}%
+        \hyperlink{#2}{\textbf{#2: #3}}\par\vspace{0.2em}%
         \centering
         \hyperlink{#2}{%
-            \includegraphics[width=#4\textwidth,height=0.78\textheight,keepaspectratio]{report_images/#5}%
+            \includegraphics[width=#4\textwidth,height=0.82\textheight,keepaspectratio]{report_images/#5}%
         }%
-    \end{minipage}\par\vspace{0.8em}
+    \end{minipage}\par\vspace{0.5em}
 }
 
 \setcounter{secnumdepth}{4}   % đánh số tới \paragraph (1.1.1.1)
@@ -63,6 +63,12 @@
     left=2.5cm,
     right=2.5cm
 }
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \begin{document}
 \begin{titlepage}
 \centering

@@ -49,17 +49,17 @@ export async function apiFetch<T = any>(path: string, init: RequestInit = {}): P
 
 export function formatVnd(amount: number | null | undefined): string {
 	const n = Number(amount ?? 0);
-	return `${n.toLocaleString('vi-VN')} ₫`;
+	return `${n.toLocaleString('en-US')} VND`;
 }
 
 export function formatDateTime(iso: string | null | undefined): string {
 	if (!iso) return '—';
-	return new Date(iso).toLocaleString('vi-VN');
+	return new Date(iso).toLocaleString('en-US');
 }
 
 export function formatDate(iso: string | null | undefined): string {
 	if (!iso) return '—';
-	return new Date(iso).toLocaleDateString('vi-VN');
+	return new Date(iso).toLocaleDateString('en-US');
 }
 
 export function formatSelectedOptions(

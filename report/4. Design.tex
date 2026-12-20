@@ -10,84 +10,102 @@ The system is designed following the Model--View--Controller (MVC) architectural
     \item \textbf{Controller:} Acts as an intermediary connecting the Model and the View. It handles user actions (e.g., button clicks and form submissions), communicates with the Model to retrieve or update data, and updates the View accordingly. This ensures dynamic responsiveness while preserving a clear separation of concerns.
 \end{itemize}
 
-This high-level MVC package structure is decomposed into the detailed Model, View, and Control package diagrams in Section~4.1.2.
+Figure~\ref{fig:mvc-package-diagram} illustrates this high-level MVC package structure, which is decomposed into the detailed Model, View, and Control package diagrams in Section~4.1.2.
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{report_images/4.1.1.png}
+  \caption{High-level MVC Package Diagram}
+  \label{fig:mvc-package-diagram}
+\end{figure}
+\end{landscape}
 \subsubsection{Detailed Package Diagram}
 \paragraph{Model Package}\par
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Overview.png}
-  \caption{Model Package}
+  \includegraphics[width=0.92\textwidth,height=0.66\textheight,keepaspectratio]{report_images/Model_Overview.png}
+  \caption{Model Package -- Overview}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Accounts.png}
-  \caption{Model Package -- Accounts}
+  \begin{subfigure}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{report_images/Model_Catalog.png}
+    \caption{Catalog}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.29\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{report_images/Model_Cart.png}
+    \caption{Cart}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.35\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{report_images/Model_Orders.png}
+    \caption{Orders}
+  \end{subfigure}
+  \caption{Model Package -- Catalog, Cart, and Orders}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Catalog.png}
-  \caption{Model Package -- Catalog}
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{report_images/Model_Accounts.png}
+    \caption{Accounts}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.51\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{report_images/Model_Settings.png}
+    \caption{Settings}
+  \end{subfigure}
+  \caption{Model Package -- Accounts and Settings}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{report_images/Model_Cart.png}
-  \caption{Model Package -- Cart}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Orders.png}
-  \caption{Model Package -- Orders}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Model_Settings.png}
-  \caption{Model Package -- Settings}
-\end{figure}
 \paragraph{View Package}\par
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Overview.png}
-  \caption{View Package}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Base_and_Auth.png}
-  \caption{View Package -- Base and Authentication}
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{report_images/View_Overview.png}
+    \caption{View Package Overview}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.54\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{report_images/View_Base_and_Auth.png}
+    \caption{Base and Authentication}
+  \end{subfigure}
+  \caption{View Package -- Overview, Base, and Authentication}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Customer_Orders_Reviews.png}
+  \includegraphics[width=0.90\textwidth,height=0.39\textheight,keepaspectratio]{report_images/View_Storefront_Catalog_Cart.png}
+  \caption{View Package -- Storefront Catalog and Cart}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.38\textheight,keepaspectratio]{report_images/View_Customer_Orders_Reviews.png}
   \caption{View Package -- Customer Orders and Reviews}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Management_Catalog_Stock.png}
+  \includegraphics[width=0.90\textwidth,height=0.49\textheight,keepaspectratio]{report_images/View_Management_Catalog_Stock.png}
   \caption{View Package -- Management Catalog and Stock}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Management_Orders_Reviews_Settings.png}
-  \caption{View Package -- Management Orders, Reviews, and Settings}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{report_images/View_Storefront_Catalog_Cart.png}
-  \caption{View Package -- Storefront Catalog and Cart}
-\end{figure}
-\paragraph{Control Package}\par
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\linewidth,height=0.80\textheight,keepaspectratio]{report_images/Control_Overview.png}
+  \includegraphics[width=0.95\linewidth,height=0.35\textheight,keepaspectratio]{report_images/View_Management_Orders_Reviews_Settings.png}
+  \caption{View Package -- Management Orders, Reviews, and Settings}
+\end{figure}
+\paragraph{Control Package}\par
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{report_images/Control_Overview.png}
   \caption{Control Package}
 \end{figure}
 \end{landscape}
@@ -4401,14 +4419,12 @@ The relational database for the Handmade Shop Online Store \& Management System 
 
 Core account and address data are stored in \texttt{users}, \texttt{customers}, and \texttt{password\_\allowbreak{}reset\_\allowbreak{}tokens}. Catalog, customization, and inventory tracking are managed by \texttt{categories}, \texttt{products}, \texttt{customization\_\allowbreak{}options}, and \texttt{stock\_\allowbreak{}records}. The purchasing and fulfillment lifecycle is captured across \texttt{carts}, \texttt{cart\_\allowbreak{}items}, \texttt{orders}, \texttt{order\_\allowbreak{}items}, \texttt{selected\_\allowbreak{}options}, \texttt{payments}, and \texttt{shipments}. Finally, customer feedback, shop-wide configuration, and email delivery tracking are stored in \texttt{reviews}, \texttt{shop\_\allowbreak{}settings}, \texttt{notification\_\allowbreak{}settings}, and \texttt{notification\_\allowbreak{}logs}.
 
-\begin{landscape}
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
-    \includegraphics[width=0.95\linewidth,height=0.80\textheight,keepaspectratio]{report_images/Storage.png}
+    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{report_images/Storage.png}
     \caption{Entity-Relationship Diagram (ERD) of the Handmade Shop System}
     \label{fig:erd}
 \end{figure}
-\end{landscape}
 
 \hypertarget{DB_Overview}{}
 \begin{table}[H]
@@ -5535,7 +5551,7 @@ A customer starts at the Homepage and reaches the purchase path through the prod
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/4.4.3 Customer Screen Flow.png}
+  \includegraphics[width=0.90\textwidth,height=0.28\textheight,keepaspectratio]{report_images/4.4.3 Customer Screen Flow.png}
   \caption{Customer Screen Flow}
 \end{figure}
 
@@ -5544,6 +5560,6 @@ The shop owner and system administrator are the same person and authenticate thr
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{report_images/4.4.3 Shop Owner and Administrator Screen Flow.png}
+  \includegraphics[width=0.88\textwidth,height=0.40\textheight,keepaspectratio]{report_images/4.4.3 Shop Owner and Administrator Screen Flow.png}
   \caption{Shop Owner and Administrator Screen Flow}
 \end{figure}

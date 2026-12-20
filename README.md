@@ -1,56 +1,56 @@
 # Handmade Shop Online Store & Management System
 
-Hệ thống bán hàng và quản lý cửa hàng đồ thủ công (**Mộc Nhiên Handmade**), được triển khai bám sát tài liệu phân tích & thiết kế đã hiệu chỉnh trong [`report/`](report/):
+An online storefront and management system for a handmade craft shop (**Moc Nhien Handmade**), implemented in alignment with the revised analysis and design documentation in [`report/`](report/):
 
-- **Backend:** Python + FastAPI + SQLAlchemy 2.0 + Pydantic v2 (`ConfigDict(extra="forbid")` chống mass-assignment ở toàn bộ tầng Controller/API).
-- **Database:** 18 bảng chuẩn hóa (hỗ trợ **SQLite** cho phát triển cục bộ và **PostgreSQL 16** cho môi trường Docker/Production), khóa hàng giữ tồn kho nguyên tử (*atomic stock reservation*).
-- **Integrations:** 3 lớp trừu tượng Strategy Pattern (`PaymentProvider`, `ShippingProvider`, `NotificationProvider`) + mã hóa Fernet cho thông tin đăng nhập email.
-- **Frontend:** SvelteKit (TypeScript) + Tailwind CSS với đủ **23 màn hình** (11 màn hình Storefront, 12 màn hình Management và route đăng nhập riêng `/login` vs `/admin/login`).
+- **Backend:** Python + FastAPI + SQLAlchemy 2.0 + Pydantic v2 (`ConfigDict(extra="forbid")` to prevent mass-assignment across the Controller/API layer).
+- **Database:** 18 normalized tables (supports **SQLite** for local development and **PostgreSQL 16** for Docker/Production) with atomic stock reservation.
+- **Integrations:** 3 abstract Strategy Pattern layers (`PaymentProvider`, `ShippingProvider`, `NotificationProvider`) + Fernet encryption for email credentials.
+- **Frontend:** SvelteKit (TypeScript) + Tailwind CSS with **23 screens** (11 Storefront screens, 12 Management screens, and separate login routes at `/login` and `/admin/login`).
 
 ---
 
-## Cách 1: Chạy nhanh trực tiếp trên máy (Local Dev — dùng SQLite, không cần Docker)
+## Option 1: Run Locally (Local Dev — SQLite, no Docker required)
 
-### 1. Chạy Backend (Terminal 1)
+### 1. Start the Backend (Terminal 1)
 ```powershell
 cd backend
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
 ```
-*(Nếu chưa tạo `.venv`: `python -m venv .venv`, rồi `.\.venv\Scripts\pip.exe install -r requirements.txt`)*
+*(If `.venv` has not been created yet: `python -m venv .venv`, then `.\.venv\Scripts\pip.exe install -r requirements.txt`)*
 
-Backend tự động tạo bảng, sinh ảnh mẫu và seed dữ liệu khởi tạo ở lần chạy đầu tiên tại `backend/data/handmade_shop.db`.
+On first startup, the backend automatically creates all tables, generates sample SVG product images, and seeds initial data at `backend/data/handmade_shop.db`.
 - API Docs (Swagger UI): http://127.0.0.1:8000/docs
 
-### 2. Chạy Frontend (Terminal 2)
+### 2. Start the Frontend (Terminal 2)
 ```powershell
 cd frontend
 npm run dev
 ```
-*(Nếu chưa cài gói: `npm install`)*
+*(If packages are not installed yet: `npm install`)*
 
-Truy cập ứng dụng tại: **http://localhost:5173**
+Open the application at: **http://localhost:5173**
 
 ---
 
-## Cách 2: Chạy bằng Docker Compose (PostgreSQL 16 + Backend + Frontend)
+## Option 2: Run with Docker Compose (PostgreSQL 16 + Backend + Frontend)
 
-1. Mở **Docker Desktop** và chờ Docker Engine sẵn sàng.
-2. Tại thư mục gốc dự án, chạy:
+1. Open **Docker Desktop** and wait until the Docker Engine is ready.
+2. From the project root directory, run:
 ```powershell
 docker compose up --build
 ```
-3. Truy cập ứng dụng tại **http://localhost:3000** (Backend API tại http://localhost:8000/docs).
+3. Open the application at **http://localhost:3000** (Backend API docs at http://localhost:8000/docs).
 
 ---
 
-## Tài khoản mẫu (tự động seed)
+## Seeded Accounts (automatically created)
 
-| Vai trò | Đường dẫn đăng nhập | Email | Mật khẩu |
+| Role | Login Route | Email | Password |
 |---|---|---|---|
 | **Shop Owner / Admin** | `/admin/login` | `owner@mocnhien.vn` | `Admin@123456` |
 | **Customer** | `/login` | `customer@example.com` | `Customer@123456` |
 
-## Chạy kiểm thử tự động
+## Automated Testing
 
 ```powershell
 # Backend integration tests

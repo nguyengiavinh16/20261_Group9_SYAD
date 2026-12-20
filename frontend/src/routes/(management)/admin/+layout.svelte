@@ -48,7 +48,7 @@
 		<header class="border-b border-stone-200 bg-white">
 			<div class="flex items-center justify-between px-6 py-3.5">
 				<div class="flex items-center gap-3">
-					<span class="font-bold text-brand-900">{$shopInfo?.shop_name ?? 'Mộc Nhiên Handmade'} — Management</span>
+					<span class="font-bold text-brand-900">{$shopInfo?.shop_name ?? 'Moc Nhien Handmade'} — Management</span>
 				</div>
 				<div class="flex items-center gap-4 text-sm">
 					<a href="/" target="_blank" class="text-stone-500 hover:text-brand-600">View Storefront</a>

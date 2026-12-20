@@ -58,9 +58,9 @@
 
 <div class="space-y-6">
 	<section class="rounded-2xl bg-gradient-to-r from-brand-100 via-brand-50 to-amber-50 p-6 sm:p-8 border border-brand-200/70">
-		<h1 class="text-2xl font-bold text-brand-900 sm:text-3xl">Thủ công tỉ mỉ, cá nhân hóa theo ý bạn</h1>
+		<h1 class="text-2xl font-bold text-brand-900 sm:text-3xl">Crafted with Care, Personalized for You</h1>
 		<p class="mt-2 max-w-2xl text-sm text-stone-700 sm:text-base">
-			Khám phá các sản phẩm gốm sứ, macrame, sổ da và nến thơm làm tay. Chọn tùy chỉnh kích thước, màu sắc hoặc khắc tên trực tiếp khi đặt hàng.
+			Explore handcrafted ceramics, macrame, leather journals, and botanical soy candles. Customize sizes, colors, or personal engravings directly when ordering.
 		</p>
 	</section>
 
@@ -71,7 +71,7 @@
 		<input
 			type="text"
 			bind:value={keyword}
-			placeholder="Tìm kiếm sản phẩm, chất liệu..."
+			placeholder="Search products, materials..."
 			class="input-field flex-1"
 		/>
 		<select bind:value={selectedCategoryId} on:change={() => loadCatalog(1)} class="input-field sm:w-48">
