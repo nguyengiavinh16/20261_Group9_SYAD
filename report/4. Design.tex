@@ -4419,9 +4419,9 @@ The relational database for the Handmade Shop Online Store \& Management System 
 
 Core account and address data are stored in \texttt{users}, \texttt{customers}, and \texttt{password\_\allowbreak{}reset\_\allowbreak{}tokens}. Catalog, customization, and inventory tracking are managed by \texttt{categories}, \texttt{products}, \texttt{customization\_\allowbreak{}options}, and \texttt{stock\_\allowbreak{}records}. The purchasing and fulfillment lifecycle is captured across \texttt{carts}, \texttt{cart\_\allowbreak{}items}, \texttt{orders}, \texttt{order\_\allowbreak{}items}, \texttt{selected\_\allowbreak{}options}, \texttt{payments}, and \texttt{shipments}. Finally, customer feedback, shop-wide configuration, and email delivery tracking are stored in \texttt{reviews}, \texttt{shop\_\allowbreak{}settings}, \texttt{notification\_\allowbreak{}settings}, and \texttt{notification\_\allowbreak{}logs}.
 
-\begin{figure}[p]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{report_images/Storage.png}
+    \includegraphics[width=0.85\textwidth,height=0.78\textheight,keepaspectratio]{report_images/Storage.png}
     \caption{Entity-Relationship Diagram (ERD) of the Handmade Shop System}
     \label{fig:erd}
 \end{figure}
@@ -4787,7 +4787,7 @@ Core account and address data are stored in \texttt{users}, \texttt{customers}, 
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{aggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} c >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
 \toprule
 \textbf{Index} & \textbf{Fieldname} & \textbf{Datatype} & \textbf{Nullable} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
